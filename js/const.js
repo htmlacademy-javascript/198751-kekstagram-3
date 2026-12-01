@@ -52,7 +52,7 @@ export const SLIDER_SETTINGS_LIST = {
     step: 0.1,
     connect: 'lower'
   }
-}
+};
 
 export const FILTER_OPTIONS = {
   none: null,
@@ -76,4 +76,4 @@ export const FILTER_OPTIONS = {
     filter: 'brightness',
     units: ''
   }
-}
+};

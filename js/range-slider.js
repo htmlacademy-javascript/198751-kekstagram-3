@@ -14,11 +14,10 @@ export function initialRangeSlider() {
   toggleShow(imgUploadEffectLevel, true);
 
   function updateNoUi(value) {
-    console.log(value, sliderSettingsName);
     imgUploadPreview.style.filter = `${FILTER_OPTIONS[sliderSettingsName]['filter']}(${value}${FILTER_OPTIONS[sliderSettingsName]['units']})`;
   }
 
-  function createNoUi(sliderElement, sliderSettings) {
+  function createNoUi() {
     noUiSlider.create(sliderElement, sliderSettings);
     toggleShow(imgUploadEffectLevel, false);
 
