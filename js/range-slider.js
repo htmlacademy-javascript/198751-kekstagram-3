@@ -1,46 +1,43 @@
-import { sliderSettingsList } from './const.js';
+import { SLIDER_SETTINGS_LIST, FILTER_OPTIONS } from './const.js';
 import { toggleShow } from './util.js';
-
-/*
-Для эффекта «Хром» — filter: grayscale(0..1) с шагом 0.1;
-Для эффекта «Сепия» — filter: sepia(0..1) с шагом 0.1;
-Для эффекта «Марвин» — filter: invert(0..100%) с шагом 1%;
-Для эффекта «Фобос» — filter: blur(0..3px) с шагом 0.1px;
-Для эффекта «Зной» — filter: brightness(1..3) с шагом 0.1;
-*/
-
-// img-upload__preview
-
 
 export function initialRangeSlider() {
   const sliderElement = document.querySelector('.effect-level__slider');
   const effectsList = document.querySelector('.effects__list');
   const imgUploadEffectLevel = document.querySelector('.img-upload__effect-level');
+  const imgUploadPreview = document.querySelector('.img-upload__preview');
   let sliderSettings = '';
+  let sliderSettingsName = '';
 
   document.querySelector('.effects__radio[value="none"]').checked = true;
 
   toggleShow(imgUploadEffectLevel, true);
 
-  function updateNoUi () {}
+  function updateNoUi(value) {
+    console.log(value, sliderSettingsName);
+    imgUploadPreview.style.filter = `${FILTER_OPTIONS[sliderSettingsName]['filter']}(${value}${FILTER_OPTIONS[sliderSettingsName]['units']})`;
+  }
 
   function createNoUi(sliderElement, sliderSettings) {
     noUiSlider.create(sliderElement, sliderSettings);
     toggleShow(imgUploadEffectLevel, false);
 
     sliderElement.noUiSlider.on('update', () => {
-      console.log(sliderElement.noUiSlider.get());
+      const value = sliderElement.noUiSlider.get();
+      updateNoUi(value);
     });
   }
 
   function destroyNoUi() {
     sliderElement.noUiSlider.destroy();
     toggleShow(imgUploadEffectLevel, true);
+    imgUploadPreview.style.filter = '';
   }
 
   function handleChange(evt) {
     if (evt.target.matches('.effects__radio')) {
-      sliderSettings = sliderSettingsList[evt.target.value];
+      sliderSettingsName = evt.target.value;
+      sliderSettings = SLIDER_SETTINGS_LIST[evt.target.value];
     }
 
     if (sliderSettings === null && sliderElement.noUiSlider) {

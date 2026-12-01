@@ -5,7 +5,7 @@ export const MIN_URL_AVATAR = 1;
 export const MAX_URL_AVATAR = 6;
 export const DEFAULT_COUNT_COMMENTS = 5;
 
-export const sliderSettingsList = {
+export const SLIDER_SETTINGS_LIST = {
   none: null,
   chrome: {
     range: {
@@ -51,5 +51,29 @@ export const sliderSettingsList = {
     start: 1,
     step: 0.1,
     connect: 'lower'
+  }
+}
+
+export const FILTER_OPTIONS = {
+  none: null,
+  chrome: {
+    filter: 'grayscale',
+    units: ''
+  },
+  sepia: {
+    filter: 'sepia',
+    units: ''
+  },
+  marvin: {
+    filter: 'invert',
+    units: '%'
+  },
+  phobos: {
+    filter: 'blur',
+    units: 'px'
+  },
+  heat: {
+    filter: 'brightness',
+    units: ''
   }
 }
