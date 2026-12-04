@@ -27,3 +27,7 @@ export function toggleClassForModal(modalElement) {
 export function toggleModal(modalElementPicture) {
   toggleClassForModal(modalElementPicture);
 }
+
+export function toggleShow(element, isHidden) {
+  element.classList.toggle('hidden', isHidden);
+}

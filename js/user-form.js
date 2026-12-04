@@ -1,6 +1,7 @@
 export function initValidateForm() {
   const loadImgForm = document.querySelector('.setup-wizard-form');
   let textErrorHashtag = '';
+  const imgUploadSubmit = document.querySelector('.img-upload__submit');
 
   const pristine = new Pristine(loadImgForm, {
     classTo: 'img-upload__field-wrapper',
@@ -8,23 +9,19 @@ export function initValidateForm() {
     errorTextClass: 'img-upload__field-wrapper--error',
   });
 
+  function toggleDisableButton(isDisabled) {
+    imgUploadSubmit.disabled = isDisabled;
+  }
+
   const validateHashtags = (value) => {
     const hashtag = /^#[a-zа-яё\d]{1,19}$/i;
     const arrayValues = value.split(/\s+/);
 
     const clearArrayValues = arrayValues.filter((val) => val !== '');
-    /*
-    Вопрос наставнику:
-    Или эту строку убрать и использовать trim перед преобразованием value в массив?
-    */
-    /*
-    Ответ ИИ:
-    «И по вашему вопросу в комментарии на js/user-form.js:17: filter от пустых строк и trim — не альтернативы. trim убирает пробелы только по краям, а внутри строки двойные пробелы останутся и дадут пустые элементы после split. Так что filter (или split с последующей очисткой) нужен в любом случае; trim можно добавить дополнительно, чтобы value из одних пробелов давал пустой массив.»
-    В данном случае я склоняюсь верить, так как воспроизводится верно. Но есть сомнения, так как ответ другого ИИ сказал переберать массив. (не сохранил ответ :( )
-    */
 
     if (clearArrayValues.length > 5) {
       textErrorHashtag = 'Превышено количество хэштегов.';
+      toggleDisableButton(!false);
       return false;
     }
 
@@ -35,6 +32,7 @@ export function initValidateForm() {
 
       if (!isValid) {
         textErrorHashtag = 'Введён невалидный хэштег.';
+        toggleDisableButton(!false);
         return false;
       }
 
@@ -42,12 +40,14 @@ export function initValidateForm() {
 
       if (seen.has(loverCase)) {
         textErrorHashtag = 'Хэштеги повторяются.';
+        toggleDisableButton(!false);
         return false;
       }
 
       seen.add(loverCase);
     }
 
+    toggleDisableButton(!true);
     return true;
   };
 
@@ -58,7 +58,9 @@ export function initValidateForm() {
   );
 
   function validateDescription(value) {
-    return value.length <= 140;
+    const isDisabled = value.length <= 140;
+    toggleDisableButton(!isDisabled);
+    return isDisabled;
   }
 
   pristine.addValidator(
