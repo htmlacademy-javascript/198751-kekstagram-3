@@ -1,4 +1,4 @@
-import { SLIDER_SETTINGS_LIST, FILTER_OPTIONS } from './const.js';
+import { SLIDER_SETTINGS_LIST, FILTER_OPTIONS, ALL_OPTIONS_SLIDER_SETTINGS } from './const.js';
 import { toggleShow } from './util.js';
 
 export function initialRangeSlider() {
@@ -6,6 +6,7 @@ export function initialRangeSlider() {
   const effectsList = document.querySelector('.effects__list');
   const imgUploadEffectLevel = document.querySelector('.img-upload__effect-level');
   const imgUploadPreview = document.querySelector('.img-upload__preview');
+  const effectLevelValue = document.querySelector('.effect-level__value');
   let sliderSettings = '';
   let sliderSettingsName = '';
 
@@ -15,10 +16,11 @@ export function initialRangeSlider() {
 
   function updateNoUi(value) {
     imgUploadPreview.style.filter = `${FILTER_OPTIONS[sliderSettingsName]['filter']}(${value}${FILTER_OPTIONS[sliderSettingsName]['units']})`;
+    effectLevelValue.value = value;
   }
 
   function createNoUi() {
-    noUiSlider.create(sliderElement, sliderSettings);
+    noUiSlider.create(sliderElement, { ...sliderSettings, ...ALL_OPTIONS_SLIDER_SETTINGS });
     toggleShow(imgUploadEffectLevel, false);
 
     sliderElement.noUiSlider.on('update', () => {
@@ -31,6 +33,7 @@ export function initialRangeSlider() {
     sliderElement.noUiSlider.destroy();
     toggleShow(imgUploadEffectLevel, true);
     imgUploadPreview.style.filter = '';
+    effectLevelValue.value = '';
   }
 
   function handleChange(evt) {

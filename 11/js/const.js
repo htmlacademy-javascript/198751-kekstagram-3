@@ -14,7 +14,6 @@ export const SLIDER_SETTINGS_LIST = {
     },
     start: 0,
     step: 0.1,
-    connect: 'lower'
   },
   sepia: {
     range: {
@@ -23,7 +22,6 @@ export const SLIDER_SETTINGS_LIST = {
     },
     start: 0,
     step: 0.1,
-    connect: 'lower'
   },
   marvin: {
     range: {
@@ -32,7 +30,6 @@ export const SLIDER_SETTINGS_LIST = {
     },
     start: 0,
     step: 1,
-    connect: 'lower'
   },
   phobos: {
     range: {
@@ -40,8 +37,7 @@ export const SLIDER_SETTINGS_LIST = {
       max: 3
     },
     start: 0,
-    step: 0.1,
-    connect: 'lower'
+    step: 0.1
   },
   heat: {
     range: {
@@ -50,8 +46,22 @@ export const SLIDER_SETTINGS_LIST = {
     },
     start: 1,
     step: 0.1,
-    connect: 'lower'
   }
+};
+
+export const ALL_OPTIONS_SLIDER_SETTINGS = {
+  format: {
+    to: function (value) {
+      if (Number.isInteger(value)) {
+        return value.toFixed(0);
+      }
+      return value.toFixed(1);
+    },
+    from: function (value) {
+      return parseFloat(value);
+    },
+  },
+  connect: 'lower'
 };
 
 export const FILTER_OPTIONS = {
@@ -77,3 +87,5 @@ export const FILTER_OPTIONS = {
     units: ''
   }
 };
+
+export const SCALE_OPTIONS = [0.25, 0.5, 0.75, 1];

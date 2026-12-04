@@ -1,6 +1,7 @@
 import { toggleModal } from './util.js';
 import { initValidateForm } from './user-form.js';
 import { initialRangeSlider } from './range-slider.js';
+import { initialScalePicture, removeScalePicture } from './scale-picture.js';
 
 export function uploadPicture() {
   const overlay = document.querySelector('.img-upload__overlay');
@@ -27,6 +28,7 @@ export function uploadPicture() {
     textDescription.value = '';
     textHashtags.removeEventListener('keydown', handleStopPagination);
     textDescription.removeEventListener('keydown', handleStopPagination);
+    removeScalePicture();
   }
 
   function handleImgUploadCancel() {
@@ -47,6 +49,7 @@ export function uploadPicture() {
       document.addEventListener('keydown', handleKeyPress);
       textHashtags.addEventListener('keydown', handleStopPagination);
       textDescription.addEventListener('keydown', handleStopPagination);
+      initialScalePicture();
     }
   }
 
