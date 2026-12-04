@@ -6,7 +6,21 @@ export function initialRangeSlider() {
   const effectsList = document.querySelector('.effects__list');
   const imgUploadEffectLevel = document.querySelector('.img-upload__effect-level');
   const imgUploadPreview = document.querySelector('.img-upload__preview');
+  const effectLevelValue = document.querySelector('.effect-level__value');
   let sliderSettings = '';
+  const formatSliderSettings = {
+    format: {
+      to: function (value) {
+        if (Number.isInteger(value)) {
+          return value.toFixed(0);
+        }
+        return value.toFixed(1);
+      },
+      from: function (value) {
+        return parseFloat(value);
+      },
+    },
+  }
   let sliderSettingsName = '';
 
   document.querySelector('.effects__radio[value="none"]').checked = true;
@@ -15,10 +29,11 @@ export function initialRangeSlider() {
 
   function updateNoUi(value) {
     imgUploadPreview.style.filter = `${FILTER_OPTIONS[sliderSettingsName]['filter']}(${value}${FILTER_OPTIONS[sliderSettingsName]['units']})`;
+    effectLevelValue.value = value;
   }
 
   function createNoUi() {
-    noUiSlider.create(sliderElement, sliderSettings);
+    noUiSlider.create(sliderElement, {...sliderSettings, ...formatSliderSettings});
     toggleShow(imgUploadEffectLevel, false);
 
     sliderElement.noUiSlider.on('update', () => {
@@ -31,6 +46,7 @@ export function initialRangeSlider() {
     sliderElement.noUiSlider.destroy();
     toggleShow(imgUploadEffectLevel, true);
     imgUploadPreview.style.filter = '';
+    effectLevelValue.value = '';
   }
 
   function handleChange(evt) {
