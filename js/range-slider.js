@@ -20,7 +20,7 @@ export function initialRangeSlider() {
         return parseFloat(value);
       },
     },
-  }
+  };
   let sliderSettingsName = '';
 
   document.querySelector('.effects__radio[value="none"]').checked = true;
