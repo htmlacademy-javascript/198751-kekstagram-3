@@ -16,13 +16,13 @@ function setScalePicture(value) {
 }
 
 function handleSmallerClick() {
-  currentScale - 1 >= 0 ? currentScale -= 1 : currentScale;
+  currentScale = currentScale - 1 >= 0 ? currentScale -= 1 : currentScale;
   setScalePicture(SCALE_OPTIONS[currentScale]);
   setScaleValue(`${SCALE_OPTIONS[currentScale] * 100}%`);
 }
 
 function handleBiggerClick() {
-  currentScale + 1 < SCALE_OPTIONS.length ? currentScale += 1 : currentScale;
+  currentScale = currentScale + 1 < SCALE_OPTIONS.length ? currentScale += 1 : currentScale;
   setScalePicture(SCALE_OPTIONS[currentScale]);
   setScaleValue(`${SCALE_OPTIONS[currentScale] * 100}%`);
 }
