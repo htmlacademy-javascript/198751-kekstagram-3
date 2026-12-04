@@ -1,4 +1,4 @@
-import { SLIDER_SETTINGS_LIST, FILTER_OPTIONS } from './const.js';
+import { SLIDER_SETTINGS_LIST, FILTER_OPTIONS, ALL_OPTIONS_SLIDER_SETTINGS } from './const.js';
 import { toggleShow } from './util.js';
 
 export function initialRangeSlider() {
@@ -8,19 +8,6 @@ export function initialRangeSlider() {
   const imgUploadPreview = document.querySelector('.img-upload__preview');
   const effectLevelValue = document.querySelector('.effect-level__value');
   let sliderSettings = '';
-  const formatSliderSettings = {
-    format: {
-      to: function (value) {
-        if (Number.isInteger(value)) {
-          return value.toFixed(0);
-        }
-        return value.toFixed(1);
-      },
-      from: function (value) {
-        return parseFloat(value);
-      },
-    },
-  };
   let sliderSettingsName = '';
 
   document.querySelector('.effects__radio[value="none"]').checked = true;
@@ -33,7 +20,7 @@ export function initialRangeSlider() {
   }
 
   function createNoUi() {
-    noUiSlider.create(sliderElement, {...sliderSettings, ...formatSliderSettings});
+    noUiSlider.create(sliderElement, { ...sliderSettings, ...ALL_OPTIONS_SLIDER_SETTINGS });
     toggleShow(imgUploadEffectLevel, false);
 
     sliderElement.noUiSlider.on('update', () => {
