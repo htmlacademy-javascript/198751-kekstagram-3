@@ -7,12 +7,13 @@ export const METHOD = {
   GET: 'GET',
   POST: 'POST',
 };
-export const ERROR_TEXT = {
-  GET_DATA: 'Не удалось загрузить данные. Попробуйте обновить страницу',
-  SEND_DATA: 'Не удалось загрузить картинку. Попробуйте ещё раз',
-};
 
-async function load(baseUrl, route, errorText) {
+function setErrorTemplate(template) {
+  document.body.append(template);
+  setTimeout(() => { template.remove(); }, 5000);
+}
+
+async function load(baseUrl, route, template) {
   try {
     const response = await fetch(`${baseUrl}${route}`);
     if (!response.ok) {
@@ -20,12 +21,13 @@ async function load(baseUrl, route, errorText) {
     }
     return await response.json();
   } catch {
-    throw new Error(errorText);
+    setErrorTemplate(template)
+    throw new Error();
   }
 }
 
-export async function getData(baseUrl, route, errorText) {
-  const data = await load(baseUrl, route, errorText);
+export async function getData(baseUrl, route, template) {
+  const data = await load(baseUrl, route, template);
 
   return data;
 }
