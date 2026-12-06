@@ -10,7 +10,9 @@ export const METHOD = {
 
 function setErrorTemplate(template) {
   document.body.append(template);
-  setTimeout(() => { template.remove(); }, 5000);
+  setTimeout(() => {
+    template.remove();
+  }, 5000);
 }
 
 async function load(baseUrl, route, template) {
@@ -21,7 +23,7 @@ async function load(baseUrl, route, template) {
     }
     return await response.json();
   } catch {
-    setErrorTemplate(template)
+    setErrorTemplate(template);
     throw new Error();
   }
 }
