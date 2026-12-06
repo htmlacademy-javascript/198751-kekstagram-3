@@ -1,7 +1,11 @@
+import { setData, BASE_URL, ROUTE, METHOD } from './api.js';
+
 export function initValidateForm() {
   const loadImgForm = document.querySelector('.setup-wizard-form');
   let textErrorHashtag = '';
   const imgUploadSubmit = document.querySelector('.img-upload__submit');
+  const errorSetDataTemplate = document.querySelector('#error').content.querySelector('.error').cloneNode(true);
+  const successSetDataTemplate = document.querySelector('#success').content.querySelector('.success').cloneNode(true);
 
   const pristine = new Pristine(loadImgForm, {
     classTo: 'img-upload__field-wrapper',
@@ -73,12 +77,16 @@ export function initValidateForm() {
     evt.preventDefault();
     const isValidForm = pristine.validate();
 
-    // eslint-disable-next-line no-console
-    console.log(isValidForm ? 'Отправляем' : 'Не отправляем');
+    if (isValidForm) {
+      const body = new FormData(loadImgForm)
+
+      setData(BASE_URL, ROUTE.SEND_DATA, METHOD.POST, errorSetDataTemplate, successSetDataTemplate, body);
+    }
 
   }
 
   loadImgForm.addEventListener('submit', handleForm);
 
   return pristine;
+
 }

@@ -8,28 +8,37 @@ export const METHOD = {
   POST: 'POST',
 };
 
-function setErrorTemplate(template) {
+function setMessageTemplate(template) {
   document.body.append(template);
   setTimeout(() => {
     template.remove();
   }, 5000);
 }
 
-async function load(baseUrl, route, template) {
+async function load(baseUrl, route, method, template, successTemplate, body) {
   try {
-    const response = await fetch(`${baseUrl}${route}`);
+    const response = await fetch(`${baseUrl}${route}`, {method, body});
     if (!response.ok) {
       throw new Error();
     }
+    if (successTemplate) {
+      setMessageTemplate(successTemplate);
+    }
     return await response.json();
   } catch {
-    setErrorTemplate(template);
+    setMessageTemplate(template);
     throw new Error();
   }
 }
 
-export async function getData(baseUrl, route, template) {
-  const data = await load(baseUrl, route, template);
+export async function getData(baseUrl, route, method, template) {
+  const data = await load(baseUrl, route, method, template);
+
+  return data;
+}
+
+export async function setData(baseUrl, route, method, template, successTemplate, body) {
+  const data = await load(baseUrl, route, method, template, successTemplate, body);
 
   return data;
 }
