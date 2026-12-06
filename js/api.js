@@ -12,7 +12,7 @@ export const ERROR_TEXT = {
   SEND_DATA: 'Не удалось загрузить картинку. Попробуйте ещё раз',
 };
 
-async function load(baseUrl, route, error_text) {
+async function load(baseUrl, route, errorText) {
   try {
     const response = await fetch(`${baseUrl}${route}`);
     if (!response.ok) {
@@ -20,12 +20,12 @@ async function load(baseUrl, route, error_text) {
     }
     return await response.json();
   } catch {
-    throw new Error(error_text);
+    throw new Error(errorText);
   }
 }
 
-export async function getData(baseUrl, route, error_text) {
-  const data = await load(baseUrl, route, error_text);
+export async function getData(baseUrl, route, errorText) {
+  const data = await load(baseUrl, route, errorText);
 
   return data;
-};
+}
