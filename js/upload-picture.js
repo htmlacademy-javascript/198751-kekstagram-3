@@ -1,4 +1,4 @@
-import { toggleModal } from './util.js';
+import { toggleModal, isMessageTemplateOpen } from './util.js';
 import { initValidateForm } from './user-form.js';
 import { initialRangeSlider } from './range-slider.js';
 import { initialScalePicture, removeScalePicture } from './scale-picture.js';
@@ -35,7 +35,7 @@ function handleImgUploadCancel() {
 }
 
 function handleKeyPress(evt) {
-  if (evt.key === 'Escape') {
+  if (evt.key === 'Escape' && !isMessageTemplateOpen()) {
     onClose();
   }
 }

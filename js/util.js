@@ -16,7 +16,6 @@ export function getRandomNumberInRange(min, max) {
   }
 
   return Math.floor(Math.random() * (max - min + 1)) + min;
-
 }
 
 export function toggleClassForModal(modalElement) {
@@ -32,11 +31,42 @@ export function toggleShow(element, isHidden) {
   element.classList.toggle('hidden', isHidden);
 }
 
-// success__button
-// error__button
+export function isMessageTemplateOpen() {
+  return Boolean(document.querySelector('.success') || document.querySelector('.error'));
+}
+
+// или отдельный файл сделать?
 export function setMessageTemplate(template) {
   document.body.append(template);
-  setTimeout(() => {
+  const closeButton = template.querySelector('.success__button') || template.querySelector('.error__button') || null;
+  const inner = template.querySelector('.success__inner') || template.querySelector('.error__inner') || null;
+
+  function removeMessageTemplate() {
     template.remove();
-  }, 5000);
+    document.removeEventListener('keydown', handleKeyPress);
+    document.removeEventListener('click', handleClick);
+  }
+
+  if (closeButton === null) {
+    return setTimeout(() => {
+      removeMessageTemplate();
+    }, 5000);
+  }
+
+  function handleClick(e) {
+    const target = e.target;
+
+    if (target !== inner || !inner.contains(target) || target === closeButton) {
+      removeMessageTemplate();
+    }
+  }
+
+  function handleKeyPress(evtKeyPress) {
+    if (evtKeyPress.key === 'Escape') {
+      removeMessageTemplate();
+    }
+  }
+
+  document.addEventListener('keydown', handleKeyPress);
+  document.addEventListener('click', handleClick);
 }
