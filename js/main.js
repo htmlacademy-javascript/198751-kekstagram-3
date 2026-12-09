@@ -2,14 +2,15 @@ import { getData, BASE_URL, ROUTE, METHOD } from './api.js';
 import { createPicture } from './create-components.js';
 import { eventListenerPicture } from './event-listener-picture.js';
 import { uploadPicture } from './upload-picture.js';
+import { setMessageTemplate } from './util.js';
 
 const errorGetDataTemplate = document.querySelector('#data-error').content.querySelector('.data-error').cloneNode(true);
 let arrayPhotos = [];
 
 try {
-  arrayPhotos = await getData(BASE_URL, ROUTE.GET_DATA, METHOD.GET, errorGetDataTemplate);
+  arrayPhotos = await getData(BASE_URL, ROUTE.GET_DATA, METHOD.GET);
 } catch {
-  arrayPhotos;
+  setMessageTemplate(errorGetDataTemplate);
 }
 
 const picturesContainer = document.querySelector('.pictures');

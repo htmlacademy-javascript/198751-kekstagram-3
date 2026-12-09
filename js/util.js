@@ -31,3 +31,12 @@ export function toggleModal(modalElementPicture) {
 export function toggleShow(element, isHidden) {
   element.classList.toggle('hidden', isHidden);
 }
+
+// success__button
+// error__button
+export function setMessageTemplate(template) {
+  document.body.append(template);
+  setTimeout(() => {
+    template.remove();
+  }, 5000);
+}

@@ -1,92 +1,101 @@
 import { setData, BASE_URL, ROUTE, METHOD } from './api.js';
+import { setMessageTemplate } from './util.js';
 
-export function initValidateForm() {
-  const loadImgForm = document.querySelector('.setup-wizard-form');
-  let textErrorHashtag = '';
-  const imgUploadSubmit = document.querySelector('.img-upload__submit');
-  const errorSetDataTemplate = document.querySelector('#error').content.querySelector('.error').cloneNode(true);
-  const successSetDataTemplate = document.querySelector('#success').content.querySelector('.success').cloneNode(true);
+const loadImgForm = document.querySelector('.setup-wizard-form');
+let textErrorHashtag = '';
+const imgUploadSubmit = document.querySelector('.img-upload__submit');
+const errorSetDataTemplate = document.querySelector('#error').content.querySelector('.error').cloneNode(true);
+const successSetDataTemplate = document.querySelector('#success').content.querySelector('.success').cloneNode(true);
+let onCloseModal = null;
 
-  const pristine = new Pristine(loadImgForm, {
-    classTo: 'img-upload__field-wrapper',
-    errorTextParent: 'img-upload__field-wrapper',
-    errorTextClass: 'img-upload__field-wrapper--error',
-  });
+const pristine = new Pristine(loadImgForm, {
+  classTo: 'img-upload__field-wrapper',
+  errorTextParent: 'img-upload__field-wrapper',
+  errorTextClass: 'img-upload__field-wrapper--error',
+});
 
-  function toggleDisableButton(isDisabled) {
-    imgUploadSubmit.disabled = isDisabled;
+function toggleDisableButton(isDisabled) {
+  imgUploadSubmit.disabled = isDisabled;
+}
+
+const validateHashtags = (value) => {
+  const hashtag = /^#[a-zа-яё\d]{1,19}$/i;
+  const arrayValues = value.split(/\s+/);
+
+  const clearArrayValues = arrayValues.filter((val) => val !== '');
+
+  if (clearArrayValues.length > 5) {
+    textErrorHashtag = 'Превышено количество хэштегов.';
+    toggleDisableButton(true);
+    return false;
   }
 
-  const validateHashtags = (value) => {
-    const hashtag = /^#[a-zа-яё\d]{1,19}$/i;
-    const arrayValues = value.split(/\s+/);
+  const seen = new Set();
 
-    const clearArrayValues = arrayValues.filter((val) => val !== '');
+  for (let i = 0; i < clearArrayValues.length; i++) {
+    const isValid = hashtag.test(clearArrayValues[i]);
 
-    if (clearArrayValues.length > 5) {
-      textErrorHashtag = 'Превышено количество хэштегов.';
-      toggleDisableButton(!false);
+    if (!isValid) {
+      textErrorHashtag = 'Введён невалидный хэштег.';
+      toggleDisableButton(true);
       return false;
     }
 
-    const seen = new Set();
+    const loverCase = clearArrayValues[i].toLowerCase();
 
-    for (let i = 0; i < clearArrayValues.length; i++) {
-      const isValid = hashtag.test(clearArrayValues[i]);
-
-      if (!isValid) {
-        textErrorHashtag = 'Введён невалидный хэштег.';
-        toggleDisableButton(!false);
-        return false;
-      }
-
-      const loverCase = clearArrayValues[i].toLowerCase();
-
-      if (seen.has(loverCase)) {
-        textErrorHashtag = 'Хэштеги повторяются.';
-        toggleDisableButton(!false);
-        return false;
-      }
-
-      seen.add(loverCase);
+    if (seen.has(loverCase)) {
+      textErrorHashtag = 'Хэштеги повторяются.';
+      toggleDisableButton(true);
+      return false;
     }
 
-    toggleDisableButton(!true);
-    return true;
-  };
-
-  pristine.addValidator(
-    loadImgForm.querySelector('.text__hashtags'),
-    validateHashtags,
-    () => textErrorHashtag
-  );
-
-  function validateDescription(value) {
-    const isDisabled = value.length <= 140;
-    toggleDisableButton(!isDisabled);
-    return isDisabled;
+    seen.add(loverCase);
   }
 
-  pristine.addValidator(
-    loadImgForm.querySelector('.text__description'),
-    validateDescription,
-    'Длина комментария больше 140 символов.'
-  );
+  toggleDisableButton(false);
+  return true;
+};
 
-  function handleForm(evt) {
-    evt.preventDefault();
-    const isValidForm = pristine.validate();
+pristine.addValidator(
+  loadImgForm.querySelector('.text__hashtags'),
+  validateHashtags,
+  () => textErrorHashtag
+);
 
-    if (isValidForm) {
-      const body = new FormData(loadImgForm)
+function validateDescription(value) {
+  const isDisabled = value.length <= 140;
+  toggleDisableButton(!isDisabled);
+  return isDisabled;
+}
 
-      setData(BASE_URL, ROUTE.SEND_DATA, METHOD.POST, errorSetDataTemplate, successSetDataTemplate, body);
-    }
+pristine.addValidator(
+  loadImgForm.querySelector('.text__description'),
+  validateDescription,
+  'Длина комментария больше 140 символов.'
+);
 
-  }
-
+export function initValidateForm(onClose) {
+  onCloseModal = onClose;
   loadImgForm.addEventListener('submit', handleForm);
 
   return pristine;
+}
 
+async function handleForm(evt) {
+  evt.preventDefault();
+  const isValidForm = pristine.validate();
+
+  if (isValidForm) {
+    const body = new FormData(loadImgForm);
+
+    try {
+      await setData(BASE_URL, ROUTE.SEND_DATA, METHOD.POST, body);
+      onCloseModal();
+      setMessageTemplate(successSetDataTemplate);
+    } catch {
+      setMessageTemplate(errorSetDataTemplate);
+    } finally {
+      toggleDisableButton(false);
+    }
+  }
 }
