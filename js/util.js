@@ -35,7 +35,6 @@ export function isMessageTemplateOpen() {
   return Boolean(document.querySelector('.success') || document.querySelector('.error'));
 }
 
-// или отдельный файл сделать?
 export function setMessageTemplate(template) {
   document.body.append(template);
   const closeButton = template.querySelector('.success__button') || template.querySelector('.error__button') || null;
@@ -90,4 +89,9 @@ export function throttle(callback, delayBetweenFrames) {
       lastTime = now;
     }
   };
+}
+
+export function toggleClass(element, className, isShow) {
+  console.log('toggleClass', element, className, isShow);
+  element.classList.toggle(className, isShow);
 }
