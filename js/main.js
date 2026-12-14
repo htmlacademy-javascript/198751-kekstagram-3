@@ -1,4 +1,5 @@
-import { getData, BASE_URL, ROUTE, METHOD } from './api.js';
+import { BASE_URL, ROUTE, METHOD } from './const.js';
+import { getData } from './api.js';
 import { createPicture } from './create-components.js';
 import { eventListenerPicture } from './event-listener-picture.js';
 import { uploadPicture } from './upload-picture.js';
