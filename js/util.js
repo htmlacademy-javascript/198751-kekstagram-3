@@ -70,3 +70,24 @@ export function setMessageTemplate(template) {
   document.addEventListener('keydown', handleKeyPress);
   document.addEventListener('click', handleClick);
 }
+
+export function debounce(callback, timeoutDelay = 500) {
+  let timeoutId;
+
+  return (...rest) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => callback.apply(this, rest), timeoutDelay);
+  };
+}
+
+export function throttle(callback, delayBetweenFrames) {
+
+  return (...rest) => {
+    const now = new Date();
+
+    if (now - lastTime >= delayBetweenFrames) {
+      callback.apply(this, rest);
+      lastTime = now;
+    }
+  };
+}
