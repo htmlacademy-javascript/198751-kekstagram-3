@@ -1,13 +1,3 @@
-export const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram';
-export const ROUTE = {
-  GET_DATA: '/data',
-  SEND_DATA: '/',
-};
-export const METHOD = {
-  GET: 'GET',
-  POST: 'POST',
-};
-
 async function load(baseUrl, route, method, body) {
   try {
     const response = await fetch(`${baseUrl}${route}`, {method, body});

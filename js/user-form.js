@@ -1,4 +1,5 @@
-import { setData, BASE_URL, ROUTE, METHOD } from './api.js';
+import { BASE_URL, ROUTE, METHOD } from './const.js';
+import { setData } from './api.js';
 import { setMessageTemplate } from './util.js';
 
 const loadImgForm = document.querySelector('.setup-wizard-form');
@@ -87,6 +88,7 @@ async function handleForm(evt) {
 
   if (isValidForm) {
     const body = new FormData(loadImgForm);
+    toggleDisableButton(true);
 
     try {
       await setData(BASE_URL, ROUTE.SEND_DATA, METHOD.POST, body);
