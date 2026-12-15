@@ -2,6 +2,7 @@ import { toggleModal, isMessageTemplateOpen } from './util.js';
 import { initValidateForm } from './user-form.js';
 import { initialRangeSlider } from './range-slider.js';
 import { initialScalePicture, removeScalePicture } from './scale-picture.js';
+import { showPreview } from './show-preview.js';
 
 const overlay = document.querySelector('.img-upload__overlay');
 const imgUploadInput = document.querySelector('.img-upload__input');
@@ -42,6 +43,7 @@ function handleKeyPress(evt) {
 
 function handleChangeUploadInput(evt) {
   if (evt.target.value) {
+    showPreview(evt.target);
     toggleModal(overlay);
     removeListenerRangeSlider = initialRangeSlider();
     imgUploadCancel.addEventListener('click', handleImgUploadCancel);

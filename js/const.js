@@ -98,3 +98,5 @@ export const METHOD = {
 };
 
 export const RANDOM_COUNT = 10;
+
+export const FILE_TYPES = ['jpg', 'jpeg', 'png'];

@@ -5,7 +5,7 @@ export function initialRangeSlider() {
   const sliderElement = document.querySelector('.effect-level__slider');
   const effectsList = document.querySelector('.effects__list');
   const imgUploadEffectLevel = document.querySelector('.img-upload__effect-level');
-  const imgUploadPreview = document.querySelector('.img-upload__preview');
+  const imgUploadPreview = document.querySelector('.img-upload__preview img');
   const effectLevelValue = document.querySelector('.effect-level__value');
   let sliderSettings = '';
   let sliderSettingsName = '';
