@@ -96,3 +96,5 @@ export const METHOD = {
   GET: 'GET',
   POST: 'POST',
 };
+
+export const RANDOM_COUNT = 10;

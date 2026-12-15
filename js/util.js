@@ -80,6 +80,7 @@ export function debounce(callback, timeoutDelay = 500) {
 }
 
 export function throttle(callback, delayBetweenFrames) {
+  let lastTime = 0;
 
   return (...rest) => {
     const now = new Date();
@@ -92,6 +93,17 @@ export function throttle(callback, delayBetweenFrames) {
 }
 
 export function toggleClass(element, className, isShow) {
-  console.log('toggleClass', element, className, isShow);
   element.classList.toggle(className, isShow);
+}
+
+export function shuffle(array) {
+  array = [...array];
+
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+
+  return array;
 }
