@@ -43,7 +43,10 @@ function handleKeyPress(evt) {
 
 function handleChangeUploadInput(evt) {
   if (evt.target.value) {
-    showPreview(evt.target);
+    const isShow = showPreview(evt.target);
+    if (!isShow) {
+      return;
+    }
     toggleModal(overlay);
     removeListenerRangeSlider = initialRangeSlider();
     imgUploadCancel.addEventListener('click', handleImgUploadCancel);
