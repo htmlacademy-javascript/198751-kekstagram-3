@@ -11,13 +11,9 @@ async function load(baseUrl, route, method, body) {
 }
 
 export async function getData(baseUrl, route, method) {
-  const data = await load(baseUrl, route, method);
-
-  return data;
+  return await load(baseUrl, route, method);
 }
 
 export async function setData(baseUrl, route, method, body) {
-  const data = await load(baseUrl, route, method, body);
-
-  return data;
+  return await load(baseUrl, route, method, body);
 }

@@ -5,7 +5,7 @@ export function initialRangeSlider() {
   const sliderElement = document.querySelector('.effect-level__slider');
   const effectsList = document.querySelector('.effects__list');
   const imgUploadEffectLevel = document.querySelector('.img-upload__effect-level');
-  const imgUploadPreview = document.querySelector('.img-upload__preview');
+  const imgUploadPreview = document.querySelector('.img-upload__preview img');
   const effectLevelValue = document.querySelector('.effect-level__value');
   let sliderSettings = '';
   let sliderSettingsName = '';
@@ -22,6 +22,7 @@ export function initialRangeSlider() {
   function createNoUi() {
     noUiSlider.create(sliderElement, { ...sliderSettings, ...ALL_OPTIONS_SLIDER_SETTINGS });
     toggleShow(imgUploadEffectLevel, false);
+    sliderElement.noUiSlider.set(sliderSettings.range.max);
 
     sliderElement.noUiSlider.on('update', () => {
       const value = sliderElement.noUiSlider.get();
@@ -47,7 +48,9 @@ export function initialRangeSlider() {
     }
 
     if (sliderElement.noUiSlider) {
-      return sliderElement.noUiSlider.updateOptions(sliderSettings);
+      sliderElement.noUiSlider.updateOptions(sliderSettings);
+      sliderElement.noUiSlider.set(sliderSettings.range.max);
+      return;
     }
 
     return createNoUi(sliderElement, sliderSettings);

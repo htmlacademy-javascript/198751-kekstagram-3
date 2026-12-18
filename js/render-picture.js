@@ -3,12 +3,6 @@ import { eventListenerPicture } from './event-listener-picture.js';
 import { toggleClass, shuffle, throttle } from './util.js';
 import { RANDOM_COUNT } from './const.js';
 
-// img-filters__button
-// img-filters__button--active
-// filter-default
-// filter-random
-// filter-discussed
-
 const picturesContainer = document.querySelector('.pictures');
 const classNameImgFiltersButtonActive = 'img-filters__button--active';
 
@@ -40,7 +34,7 @@ export function renderPicture(arrayPhotos) {
   render(arrayPhotos);
   eventListenerPicture(picturesContainer, arrayPhotos, modalElementPicture);
 
-  const throttleHandleFiltres = throttle((button) => {
+  const throttleHandleFilters = throttle((button) => {
     if (button.classList.contains('img-filters__button--active') && button.id !== 'filter-random') {
       return;
     }
@@ -69,7 +63,7 @@ export function renderPicture(arrayPhotos) {
       return;
     }
 
-    throttleHandleFiltres(button);
+    throttleHandleFilters(button);
   }
 
   imgFilters.addEventListener('click', handleClickFiltres);
