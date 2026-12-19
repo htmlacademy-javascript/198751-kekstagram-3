@@ -1,97 +1,96 @@
 import { DEFAULT_COUNT_COMMENTS } from './const.js';
 
-export function createPicture(photoObject) {
-  const pictureElementTemplate = document.querySelector('#picture').content
-    .querySelector('.picture')
-    .cloneNode(true);
+const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
 
-  pictureElementTemplate.id = photoObject.id;
-
-  const imagesElement = pictureElementTemplate.querySelector('.picture__img');
-  const likesElement = pictureElementTemplate.querySelector('.picture__likes');
-  const commentsElement = pictureElementTemplate.querySelector('.picture__comments');
-
-  imagesElement.src = photoObject.url;
-  imagesElement.alt = photoObject.description;
-
-  likesElement.textContent = photoObject.likes;
-
-  commentsElement.textContent = photoObject.comments.length;
-
-  return pictureElementTemplate;
-}
-
-export function createCommentElement(url, author, text) {
-  const item = document.createElement('li');
-  item.classList.add('social__comment');
-
-  const avatar = document.createElement('img');
-  avatar.classList.add('social__picture');
-  avatar.src = url;
-  avatar.alt = author;
-  avatar.setAttribute('width', '35');
-  avatar.setAttribute('height', '35');
-
-  const socialText = document.createElement('p');
-  socialText.classList.add('social__text');
-  socialText.textContent = text;
-
-  item.append(avatar);
-  item.append(socialText);
-
-  return item;
-}
-
-export function createCommentsList(startComments, endComments, commentsList, fragment) {
-  for (let i = startComments; i < endComments; i++) {
-    fragment.append(createCommentElement(commentsList[i].avatar, commentsList[i].name, commentsList[i].message));
-  }
-
-  return fragment;
-}
-
-const bigPictureImages = document.querySelector('.big-picture__img img');
-const likesCount = document.querySelector('.likes-count');
-const socialCaption = document.querySelector('.social__caption');
-const commentsLoader = document.querySelector('.comments-loader');
-const socialCommentShownCount = document.querySelector('.social__comment-shown-count');
-const socialCommentTotalCount = document.querySelector('.social__comment-total-count');
+const bigPictureImageElement = document.querySelector('.big-picture__img img');
+const likesCountElement = document.querySelector('.likes-count');
+const socialCaptionElement = document.querySelector('.social__caption');
+const commentsLoaderButton = document.querySelector('.comments-loader');
+const socialCommentShownCountElement = document.querySelector('.social__comment-shown-count');
+const socialCommentTotalCountElement = document.querySelector('.social__comment-total-count');
 const socialCommentsList = document.querySelector('.social__comments');
 
-export function createGalleryContent(currentPhoto) {
-  bigPictureImages.src = currentPhoto.url;
-  bigPictureImages.alt = currentPhoto.description;
+export const createPicture = (photoObject) => {
+  const pictureElement = pictureTemplate.cloneNode(true);
+  pictureElement.id = photoObject.id;
+
+  const pictureImageElement = pictureElement.querySelector('.picture__img');
+  const pictureLikesElement = pictureElement.querySelector('.picture__likes');
+  const pictureCommentsElement = pictureElement.querySelector('.picture__comments');
+
+  pictureImageElement.src = photoObject.url;
+  pictureImageElement.alt = photoObject.description;
+
+  pictureLikesElement.textContent = photoObject.likes;
+
+  pictureCommentsElement.textContent = photoObject.comments.length;
+
+  return pictureElement;
+}
+
+export const createCommentElement = (url, author, text) => {
+  const commentElement = document.createElement('li');
+  commentElement.classList.add('social__comment');
+
+  const avatarImageElement = document.createElement('img');
+  avatarImageElement.classList.add('social__picture');
+  avatarImageElement.src = url;
+  avatarImageElement.alt = author;
+  avatarImageElement.setAttribute('width', '35');
+  avatarImageElement.setAttribute('height', '35');
+
+  const socialTextElement = document.createElement('p');
+  socialTextElement.classList.add('social__text');
+  socialTextElement.textContent = text;
+
+  commentElement.append(avatarImageElement);
+  commentElement.append(socialTextElement);
+
+  return commentElement;
+}
+
+export const createCommentsList = (startComments, endComments, commentsList, commentsFragment) => {
+  for (let i = startComments; i < endComments; i++) {
+    commentsFragment.append(createCommentElement(commentsList[i].avatar, commentsList[i].name, commentsList[i].message));
+  }
+
+  return commentsFragment;
+}
+
+export const createGalleryContent = (currentPhoto) => {
+  bigPictureImageElement.src = currentPhoto.url;
+  bigPictureImageElement.alt = currentPhoto.description;
 
   const commentsList = currentPhoto.comments;
-  let socialCommentShownCountContent = commentsList.length > DEFAULT_COUNT_COMMENTS ? DEFAULT_COUNT_COMMENTS : commentsList.length;
+  let socialCommentShownCountElementContent = commentsList.length > DEFAULT_COUNT_COMMENTS ? DEFAULT_COUNT_COMMENTS : commentsList.length;
   socialCommentsList.innerHTML = '';
   const commentsListFragment = document.createDocumentFragment();
   let startComments = 0;
-  let endComments = startComments + socialCommentShownCountContent;
+  let endComments = startComments + socialCommentShownCountElementContent;
 
-  likesCount.textContent = currentPhoto.likes;
-  socialCaption.textContent = currentPhoto.description;
+  likesCountElement.textContent = currentPhoto.likes;
+  socialCaptionElement.textContent = currentPhoto.description;
 
-  socialCommentShownCount.textContent = socialCommentShownCountContent;
+  socialCommentShownCountElement.textContent = socialCommentShownCountElementContent;
 
-  socialCommentTotalCount.textContent = commentsList.length;
+  socialCommentTotalCountElement.textContent = commentsList.length;
 
-  commentsLoader.classList.toggle('hidden', socialCommentShownCountContent === commentsList.length);
+  commentsLoaderButton.classList.toggle('hidden', socialCommentShownCountElementContent === commentsList.length);
 
-  function handlerCommentsLoader() {
-    socialCommentShownCountContent = socialCommentShownCountContent + DEFAULT_COUNT_COMMENTS > commentsList.length ? commentsList.length : socialCommentShownCountContent + DEFAULT_COUNT_COMMENTS;
-    socialCommentShownCount.textContent = socialCommentShownCountContent;
+  const handlercommentsLoaderButton = () => {
+    socialCommentShownCountElementContent = socialCommentShownCountElementContent + DEFAULT_COUNT_COMMENTS > commentsList.length ? commentsList.length : socialCommentShownCountElementContent + DEFAULT_COUNT_COMMENTS;
+    socialCommentShownCountElement.textContent = socialCommentShownCountElementContent;
     startComments = endComments;
-    endComments = socialCommentShownCountContent;
+    endComments = socialCommentShownCountElementContent;
     socialCommentsList.append(createCommentsList(startComments, endComments, commentsList, commentsListFragment));
-    commentsLoader.classList.toggle('hidden', socialCommentShownCountContent === commentsList.length);
+    commentsLoaderButton.classList.toggle('hidden', socialCommentShownCountElementContent === commentsList.length);
   }
 
-  commentsLoader.addEventListener('click', handlerCommentsLoader);
+  commentsLoaderButton.addEventListener('click', handlercommentsLoaderButton);
 
   socialCommentsList.append(createCommentsList(startComments, endComments, commentsList, commentsListFragment));
 
-  return function () {
-    commentsLoader.removeEventListener('click', handlerCommentsLoader);
+  return () => {
+    commentsLoaderButton.removeEventListener('click', handlercommentsLoaderButton);
   };
 }

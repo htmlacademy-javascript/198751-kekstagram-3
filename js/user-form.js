@@ -4,7 +4,7 @@ import { setMessageTemplate } from './util.js';
 
 const loadImgForm = document.querySelector('.setup-wizard-form');
 let textErrorHashtag = '';
-const imgUploadSubmit = document.querySelector('.img-upload__submit');
+const imgUploadSubmitButton = document.querySelector('.img-upload__submit');
 const errorSetDataTemplate = document.querySelector('#error').content.querySelector('.error').cloneNode(true);
 const successSetDataTemplate = document.querySelector('#success').content.querySelector('.success').cloneNode(true);
 let onCloseModal = null;
@@ -15,8 +15,8 @@ const pristine = new Pristine(loadImgForm, {
   errorTextClass: 'img-upload__field-wrapper--error',
 });
 
-function toggleDisableButton(isDisabled) {
-  imgUploadSubmit.disabled = isDisabled;
+const toggleDisableButton = (isDisabled) => {
+  imgUploadSubmitButton.disabled = isDisabled;
 }
 
 const validateHashtags = (value) => {
@@ -63,7 +63,7 @@ pristine.addValidator(
   () => textErrorHashtag
 );
 
-function validateDescription(value) {
+const validateDescription = (value) => {
   const isDisabled = value.length <= 140;
   toggleDisableButton(!isDisabled);
   return isDisabled;
@@ -75,14 +75,14 @@ pristine.addValidator(
   'Длина комментария больше 140 символов.'
 );
 
-export function initValidateForm(onClose) {
+export const initValidateForm = (onClose) => {
   onCloseModal = onClose;
   loadImgForm.addEventListener('submit', handlerForm);
 
   return pristine;
 }
 
-async function handlerForm(evt) {
+const handlerForm = async (evt) => {
   evt.preventDefault();
   const isValidForm = pristine.validate();
 

@@ -1,31 +1,31 @@
 import { createGalleryContent } from './create-components.js';
 import { toggleClassForModal, toggleModal } from './util.js';
 
-// Модальное окно галлереи
+const pictureModalElement = document.querySelector('.big-picture');
+const closeButton = pictureModalElement.querySelector('.big-picture__cancel');
 
-function showModal(evt, modalElementPicture, target, arrayPhotos) {
+const showModal = (evt, target, arrayPhotos) => {
   evt.preventDefault();
-  toggleClassForModal(modalElementPicture);
-  const closeButton = modalElementPicture.querySelector('.big-picture__cancel');
+  toggleClassForModal(pictureModalElement);
 
-  const link = target.closest('.picture');
-  const id = link.id;
+  const pictureElement = target.closest('.picture');
+  const id = pictureElement.id;
   const currentPhoto = arrayPhotos[id];
 
   const removeCommentsLoaderListener = createGalleryContent(currentPhoto);
 
-  function handlerClose() {
-    toggleModal(modalElementPicture);
+  const handlerClose = () => {
+    toggleModal(pictureModalElement);
     closeButton.removeEventListener('click', handlerClickClose);
     document.removeEventListener('keydown', handlerKeyPress);
     removeCommentsLoaderListener();
   }
 
-  function handlerClickClose() {
+  const handlerClickClose = () => {
     handlerClose();
   }
 
-  function handlerKeyPress(evtKeyPress) {
+  const handlerKeyPress = (evtKeyPress) => {
     if (evtKeyPress.key === 'Escape') {
       handlerClose();
     }
@@ -35,12 +35,12 @@ function showModal(evt, modalElementPicture, target, arrayPhotos) {
   closeButton.addEventListener('click', handlerClickClose);
 }
 
-export function addPictureClickListener(picturesContainer, arrayPhotos, modalElementPicture) {
+export const addPictureClickListener = (picturesContainer, arrayPhotos) => {
 
-  function handlerClickGallery(evt) {
+  const handlerClickGallery = (evt) => {
     const target = evt.target;
     if (target.closest('.picture')) {
-      showModal(evt, modalElementPicture, target, arrayPhotos);
+      showModal(evt, target, arrayPhotos);
     }
   }
 

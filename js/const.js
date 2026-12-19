@@ -46,13 +46,13 @@ export const SLIDER_SETTINGS_LIST = {
 
 export const ALL_OPTIONS_SLIDER_SETTINGS = {
   format: {
-    to: function (value) {
+    to: (value) => {
       if (Number.isInteger(value)) {
         return value.toFixed(0);
       }
       return value.toFixed(1);
     },
-    from: function (value) {
+    from: (value) => {
       return parseFloat(value);
     },
   },

@@ -1,4 +1,4 @@
-async function load(baseUrl, route, method, body) {
+const load = async (baseUrl, route, method, body) => {
   try {
     const response = await fetch(`${baseUrl}${route}`, {method, body});
     if (!response.ok) {
@@ -10,10 +10,10 @@ async function load(baseUrl, route, method, body) {
   }
 }
 
-export async function getData(baseUrl, route, method) {
+export const getData = async (baseUrl, route, method) => {
   return await load(baseUrl, route, method);
 }
 
-export async function setData(baseUrl, route, method, body) {
+export const setData = async (baseUrl, route, method, body) => {
   return await load(baseUrl, route, method, body);
 }

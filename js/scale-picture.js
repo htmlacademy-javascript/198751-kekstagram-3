@@ -1,35 +1,35 @@
 import { SCALE_OPTIONS } from './const.js';
 
-const smaller = document.querySelector('.scale__control--smaller');
-const bigger = document.querySelector('.scale__control--bigger');
-const scaleControlValue = document.querySelector('.scale__control--value');
-const imgUploadPreview = document.querySelector('.img-upload__preview img');
+const smallerButton = document.querySelector('.scale__control--smaller');
+const biggerButton = document.querySelector('.scale__control--bigger');
+const scaleControlValueInput = document.querySelector('.scale__control--value');
+const imgUploadPreviewImage = document.querySelector('.img-upload__preview img');
 
 let currentScale = SCALE_OPTIONS.length - 1;
 
-function setScalePicture(value) {
-  imgUploadPreview.style.transform = `scale(${value})`;
-  scaleControlValue.value = `${value * 100}%`;
+const setScalePicture = (value) => {
+  imgUploadPreviewImage.style.transform = `scale(${value})`;
+  scaleControlValueInput.value = `${value * 100}%`;
 }
 
-function handlerSmallerClick() {
+const handlerSmallerButtonClick = () => {
   currentScale = currentScale - 1 >= 0 ? currentScale -= 1 : currentScale;
   setScalePicture(SCALE_OPTIONS[currentScale]);
 }
 
-function handlerBiggerClick() {
+const handlerBiggerButtonClick = () => {
   currentScale = currentScale + 1 < SCALE_OPTIONS.length ? currentScale += 1 : currentScale;
   setScalePicture(SCALE_OPTIONS[currentScale]);
 }
 
-export function initScalePicture() {
-  smaller.addEventListener('click', handlerSmallerClick);
-  bigger.addEventListener('click', handlerBiggerClick);
+export const initScalePicture = () => {
+  smallerButton.addEventListener('click', handlerSmallerButtonClick);
+  biggerButton.addEventListener('click', handlerBiggerButtonClick);
 }
 
-export function removeScalePicture() {
+export const removeScalePicture = () => {
   currentScale = SCALE_OPTIONS.length - 1;
   setScalePicture(SCALE_OPTIONS[currentScale]);
-  smaller.removeEventListener('click', handlerSmallerClick);
-  bigger.removeEventListener('click', handlerBiggerClick);
+  smallerButton.removeEventListener('click', handlerSmallerButtonClick);
+  biggerButton.removeEventListener('click', handlerBiggerButtonClick);
 }

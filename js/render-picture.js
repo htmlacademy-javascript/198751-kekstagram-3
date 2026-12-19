@@ -5,8 +5,9 @@ import { RANDOM_COUNT } from './const.js';
 
 const picturesContainer = document.querySelector('.pictures');
 const CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE = 'img-filters__button--active';
+const imgFiltersElement = document.querySelector('.img-filters');
 
-function render(arrayPhotos) {
+const render = (arrayPhotos) => {
   const picturesListFragment = document.createDocumentFragment();
 
   const oldPictures = document.querySelectorAll('.picture');
@@ -23,23 +24,21 @@ function render(arrayPhotos) {
 
 }
 
-function sortByCommentsCount(arrayPhotos) {
+const sortByCommentsCount = (arrayPhotos) => {
   return arrayPhotos.slice().sort((a, b) => b.comments.length - a.comments.length);
 }
 
-const imgFilters = document.querySelector('.img-filters');
-const modalElementPicture = document.querySelector('.big-picture');
-
-export function renderPicture(arrayPhotos) {
-  toggleClass(imgFilters, 'img-filters--inactive', false);
+export const renderPicture = (arrayPhotos) => {
+  toggleClass(imgFiltersElement, 'img-filters--inactive', false);
   render(arrayPhotos);
-  addPictureClickListener(picturesContainer, arrayPhotos, modalElementPicture);
+  addPictureClickListener(picturesContainer, arrayPhotos);
 
   const throttleHandlerFilters = throttle((button) => {
     if (button.classList.contains('img-filters__button--active') && button.id !== 'filter-random') {
       return;
     }
-    imgFilters.querySelector(`.${CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE}`).classList.remove(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
+
+    imgFiltersElement.querySelector(`.${CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE}`).classList.remove(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
 
     if (button.id === 'filter-default') {
       render(arrayPhotos);
@@ -57,7 +56,7 @@ export function renderPicture(arrayPhotos) {
     }
   }, 500);
 
-  function HandlerClickFiltres(evt) {
+  const HandlerClickFiltres = (evt) => {
     const button = evt.target.closest('.img-filters__button');
 
     if (button === null) {
@@ -67,5 +66,5 @@ export function renderPicture(arrayPhotos) {
     throttleHandlerFilters(button);
   }
 
-  imgFilters.addEventListener('click', HandlerClickFiltres);
+  imgFiltersElement.addEventListener('click', HandlerClickFiltres);
 }

@@ -4,59 +4,59 @@ import { initRangeSlider } from './range-slider.js';
 import { initScalePicture, removeScalePicture } from './scale-picture.js';
 import { showPreview } from './show-preview.js';
 
-const overlay = document.querySelector('.img-upload__overlay');
+const uploadOverlayElement = document.querySelector('.img-upload__overlay');
 const imgUploadInput = document.querySelector('.img-upload__input');
-const imgUploadCancel = document.querySelector('.img-upload__cancel');
-const textHashtags = document.querySelector('.text__hashtags');
-const textDescription = document.querySelector('.text__description');
+const imgUploadCancelButton = document.querySelector('.img-upload__cancel');
+const textHashtagsInput = document.querySelector('.text__hashtags');
+const textDescriptionInput = document.querySelector('.text__description');
 let removeListenerRangeSlider;
 
-const pristine = initValidateForm(onClose);
-
-function handlerStopPagination(evt) {
-  evt.stopPropagation();
-}
-
-export function onClose() {
-  toggleModal(overlay);
+export const onClose = () => {
+  toggleModal(uploadOverlayElement);
   removeListenerRangeSlider();
-  imgUploadCancel.removeEventListener('click', handlerImgUploadCancel);
+  imgUploadCancelButton.removeEventListener('click', handlerImgUploadCancelButton);
   document.removeEventListener('keydown', handlerKeyPress);
   pristine.reset();
   imgUploadInput.value = '';
-  textHashtags.value = '';
-  textDescription.value = '';
-  textHashtags.removeEventListener('keydown', handlerStopPagination);
-  textDescription.removeEventListener('keydown', handlerStopPagination);
+  textHashtagsInput.value = '';
+  textDescriptionInput.value = '';
+  textHashtagsInput.removeEventListener('keydown', handlerStopPagination);
+  textDescriptionInput.removeEventListener('keydown', handlerStopPagination);
   removeScalePicture();
 }
 
-function handlerImgUploadCancel() {
+const pristine = initValidateForm(onClose);
+
+const handlerStopPagination = (evt) => {
+  evt.stopPropagation();
+}
+
+const handlerImgUploadCancelButton = () => {
   onClose();
 }
 
-function handlerKeyPress(evt) {
+const handlerKeyPress = (evt) => {
   if (evt.key === 'Escape' && !isMessageTemplateOpen()) {
     onClose();
   }
 }
 
-function handlerChangeUploadInput(evt) {
+const handlerChangeUploadInput = (evt) => {
   if (evt.target.value) {
     const isShow = showPreview(evt.target);
     if (!isShow) {
       return;
     }
-    toggleModal(overlay);
+    toggleModal(uploadOverlayElement);
     removeListenerRangeSlider = initRangeSlider();
-    imgUploadCancel.addEventListener('click', handlerImgUploadCancel);
+    imgUploadCancelButton.addEventListener('click', handlerImgUploadCancelButton);
     document.addEventListener('keydown', handlerKeyPress);
-    textHashtags.addEventListener('keydown', handlerStopPagination);
-    textDescription.addEventListener('keydown', handlerStopPagination);
+    textHashtagsInput.addEventListener('keydown', handlerStopPagination);
+    textDescriptionInput.addEventListener('keydown', handlerStopPagination);
     initScalePicture();
   }
 }
 
-export function uploadPicture() {
+export const uploadPicture = () => {
   imgUploadInput.addEventListener('change', handlerChangeUploadInput);
 }

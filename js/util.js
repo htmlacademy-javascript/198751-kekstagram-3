@@ -1,26 +1,26 @@
-export function toggleClassForModal(modalElement) {
+export const toggleClassForModal = (modalElement) => {
   document.body.classList.toggle('modal-open');
   modalElement.classList.toggle('hidden');
 }
 
-export function toggleModal(modalElementPicture) {
-  toggleClassForModal(modalElementPicture);
+export const toggleModal = (modalElement) => {
+  toggleClassForModal(modalElement);
 }
 
-export function toggleShow(element, isHidden) {
+export const toggleShow = (element, isHidden) => {
   element.classList.toggle('hidden', isHidden);
 }
 
-export function isMessageTemplateOpen() {
+export const isMessageTemplateOpen = () => {
   return Boolean(document.querySelector('.success') || document.querySelector('.error'));
 }
 
-export function setMessageTemplate(template) {
+export const setMessageTemplate = (template) => {
   document.body.append(template);
   const closeButton = template.querySelector('.success__button') || template.querySelector('.error__button') || null;
-  const inner = template.querySelector('.success__inner') || template.querySelector('.error__inner') || null;
+  const innerElement = template.querySelector('.success__inner') || template.querySelector('.error__inner') || null;
 
-  function removeMessageTemplate() {
+  const removeMessageTemplate = () => {
     template.remove();
     document.removeEventListener('keydown', handlerKeyPress);
     document.removeEventListener('click', handlerClick);
@@ -32,15 +32,15 @@ export function setMessageTemplate(template) {
     }, 5000);
   }
 
-  function handlerClick(evt) {
+  const handlerClick = (evt) => {
     const target = evt.target;
 
-    if (target !== inner || !inner.contains(target) || target === closeButton) {
+    if (target === closeButton || !innerElement.contains(target)) {
       removeMessageTemplate();
     }
   }
 
-  function handlerKeyPress(evtKeyPress) {
+  const handlerKeyPress = (evtKeyPress) => {
     if (evtKeyPress.key === 'Escape') {
       removeMessageTemplate();
     }
@@ -50,7 +50,7 @@ export function setMessageTemplate(template) {
   document.addEventListener('click', handlerClick);
 }
 
-export function throttle(callback, delayBetweenFrames) {
+export const throttle = (callback, delayBetweenFrames) => {
   let lastTime = 0;
 
   return (...rest) => {
@@ -63,11 +63,11 @@ export function throttle(callback, delayBetweenFrames) {
   };
 }
 
-export function toggleClass(element, className, isShow) {
+export const toggleClass = (element, className, isShow) => {
   element.classList.toggle(className, isShow);
 }
 
-export function shuffle(array) {
+export const shuffle = (array) => {
   array = [...array];
 
   for (let i = array.length - 1; i > 0; i--) {
