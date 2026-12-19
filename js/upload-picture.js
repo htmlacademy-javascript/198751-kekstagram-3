@@ -1,7 +1,7 @@
 import { toggleModal, isMessageTemplateOpen } from './util.js';
 import { initValidateForm } from './user-form.js';
-import { initialRangeSlider } from './range-slider.js';
-import { initialScalePicture, removeScalePicture } from './scale-picture.js';
+import { initRangeSlider } from './range-slider.js';
+import { initScalePicture, removeScalePicture } from './scale-picture.js';
 import { showPreview } from './show-preview.js';
 
 const overlay = document.querySelector('.img-upload__overlay');
@@ -13,50 +13,50 @@ let removeListenerRangeSlider;
 
 const pristine = initValidateForm(onClose);
 
-function handleStopPagination(evt) {
+function handlerStopPagination(evt) {
   evt.stopPropagation();
 }
 
 export function onClose() {
   toggleModal(overlay);
   removeListenerRangeSlider();
-  imgUploadCancel.removeEventListener('click', handleImgUploadCancel);
-  document.removeEventListener('keydown', handleKeyPress);
+  imgUploadCancel.removeEventListener('click', handlerImgUploadCancel);
+  document.removeEventListener('keydown', handlerKeyPress);
   pristine.reset();
   imgUploadInput.value = '';
   textHashtags.value = '';
   textDescription.value = '';
-  textHashtags.removeEventListener('keydown', handleStopPagination);
-  textDescription.removeEventListener('keydown', handleStopPagination);
+  textHashtags.removeEventListener('keydown', handlerStopPagination);
+  textDescription.removeEventListener('keydown', handlerStopPagination);
   removeScalePicture();
 }
 
-function handleImgUploadCancel() {
+function handlerImgUploadCancel() {
   onClose();
 }
 
-function handleKeyPress(evt) {
+function handlerKeyPress(evt) {
   if (evt.key === 'Escape' && !isMessageTemplateOpen()) {
     onClose();
   }
 }
 
-function handleChangeUploadInput(evt) {
+function handlerChangeUploadInput(evt) {
   if (evt.target.value) {
     const isShow = showPreview(evt.target);
     if (!isShow) {
       return;
     }
     toggleModal(overlay);
-    removeListenerRangeSlider = initialRangeSlider();
-    imgUploadCancel.addEventListener('click', handleImgUploadCancel);
-    document.addEventListener('keydown', handleKeyPress);
-    textHashtags.addEventListener('keydown', handleStopPagination);
-    textDescription.addEventListener('keydown', handleStopPagination);
-    initialScalePicture();
+    removeListenerRangeSlider = initRangeSlider();
+    imgUploadCancel.addEventListener('click', handlerImgUploadCancel);
+    document.addEventListener('keydown', handlerKeyPress);
+    textHashtags.addEventListener('keydown', handlerStopPagination);
+    textDescription.addEventListener('keydown', handlerStopPagination);
+    initScalePicture();
   }
 }
 
 export function uploadPicture() {
-  imgUploadInput.addEventListener('change', handleChangeUploadInput);
+  imgUploadInput.addEventListener('change', handlerChangeUploadInput);
 }

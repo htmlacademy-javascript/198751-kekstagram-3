@@ -1,4 +1,4 @@
-import { BASE_URL, ROUTE, METHOD } from './const.js';
+import { BASE_URL, route, method } from './const.js';
 import { setData } from './api.js';
 import { setMessageTemplate } from './util.js';
 
@@ -23,7 +23,7 @@ const validateHashtags = (value) => {
   const hashtag = /^#[a-zа-яё\d]{1,19}$/i;
   const arrayValues = value.split(/\s+/);
 
-  const clearArrayValues = arrayValues.filter((val) => val !== '');
+  const clearArrayValues = arrayValues.filter((value) => value !== '');
 
   if (clearArrayValues.length > 5) {
     textErrorHashtag = 'Превышено количество хэштегов.';
@@ -42,15 +42,15 @@ const validateHashtags = (value) => {
       return false;
     }
 
-    const loverCase = clearArrayValues[i].toLowerCase();
+    const hashtagLowerCase = clearArrayValues[i].toLowerCase();
 
-    if (seen.has(loverCase)) {
+    if (seen.has(hashtagLowerCase)) {
       textErrorHashtag = 'Хэштеги повторяются.';
       toggleDisableButton(true);
       return false;
     }
 
-    seen.add(loverCase);
+    seen.add(hashtagLowerCase);
   }
 
   toggleDisableButton(false);
@@ -77,12 +77,12 @@ pristine.addValidator(
 
 export function initValidateForm(onClose) {
   onCloseModal = onClose;
-  loadImgForm.addEventListener('submit', handleForm);
+  loadImgForm.addEventListener('submit', handlerForm);
 
   return pristine;
 }
 
-async function handleForm(evt) {
+async function handlerForm(evt) {
   evt.preventDefault();
   const isValidForm = pristine.validate();
 
@@ -91,7 +91,7 @@ async function handleForm(evt) {
     toggleDisableButton(true);
 
     try {
-      await setData(BASE_URL, ROUTE.SEND_DATA, METHOD.POST, body);
+      await setData(BASE_URL, route.SEND_DATA, method.POST, body);
       onCloseModal();
       setMessageTemplate(successSetDataTemplate);
     } catch {

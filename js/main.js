@@ -1,4 +1,4 @@
-import { BASE_URL, ROUTE, METHOD } from './const.js';
+import { BASE_URL, route, method } from './const.js';
 import { getData } from './api.js';
 import { uploadPicture } from './upload-picture.js';
 import { setMessageTemplate } from './util.js';
@@ -8,7 +8,7 @@ const errorGetDataTemplate = document.querySelector('#data-error').content.query
 let arrayPhotos = [];
 
 try {
-  arrayPhotos = await getData(BASE_URL, ROUTE.GET_DATA, METHOD.GET);
+  arrayPhotos = await getData(BASE_URL, route.GET_DATA, method.GET);
   renderPicture(arrayPhotos);
 } catch {
   setMessageTemplate(errorGetDataTemplate);

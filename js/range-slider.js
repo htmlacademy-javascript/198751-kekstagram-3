@@ -1,7 +1,7 @@
 import { SLIDER_SETTINGS_LIST, FILTER_OPTIONS, ALL_OPTIONS_SLIDER_SETTINGS } from './const.js';
 import { toggleShow } from './util.js';
 
-export function initialRangeSlider() {
+export function initRangeSlider() {
   const sliderElement = document.querySelector('.effect-level__slider');
   const effectsList = document.querySelector('.effects__list');
   const imgUploadEffectLevel = document.querySelector('.img-upload__effect-level');
@@ -37,7 +37,7 @@ export function initialRangeSlider() {
     effectLevelValue.value = '';
   }
 
-  function handleChange(evt) {
+  function handlerChange(evt) {
     if (evt.target.matches('.effects__radio')) {
       sliderSettingsName = evt.target.value;
       sliderSettings = SLIDER_SETTINGS_LIST[evt.target.value];
@@ -56,10 +56,10 @@ export function initialRangeSlider() {
     return createNoUi(sliderElement, sliderSettings);
   }
 
-  effectsList.addEventListener('change', handleChange);
+  effectsList.addEventListener('change', handlerChange);
 
   function removeListenerRangeSlider() {
-    effectsList.removeEventListener('change', handleChange);
+    effectsList.removeEventListener('change', handlerChange);
     if (sliderElement.noUiSlider) {
       destroyNoUi();
     }

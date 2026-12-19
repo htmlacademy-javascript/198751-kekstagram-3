@@ -22,8 +22,8 @@ export function setMessageTemplate(template) {
 
   function removeMessageTemplate() {
     template.remove();
-    document.removeEventListener('keydown', handleKeyPress);
-    document.removeEventListener('click', handleClick);
+    document.removeEventListener('keydown', handlerKeyPress);
+    document.removeEventListener('click', handlerClick);
   }
 
   if (closeButton === null) {
@@ -32,22 +32,22 @@ export function setMessageTemplate(template) {
     }, 5000);
   }
 
-  function handleClick(e) {
-    const target = e.target;
+  function handlerClick(evt) {
+    const target = evt.target;
 
     if (target !== inner || !inner.contains(target) || target === closeButton) {
       removeMessageTemplate();
     }
   }
 
-  function handleKeyPress(evtKeyPress) {
+  function handlerKeyPress(evtKeyPress) {
     if (evtKeyPress.key === 'Escape') {
       removeMessageTemplate();
     }
   }
 
-  document.addEventListener('keydown', handleKeyPress);
-  document.addEventListener('click', handleClick);
+  document.addEventListener('keydown', handlerKeyPress);
+  document.addEventListener('click', handlerClick);
 }
 
 export function throttle(callback, delayBetweenFrames) {

@@ -12,24 +12,24 @@ function setScalePicture(value) {
   scaleControlValue.value = `${value * 100}%`;
 }
 
-function handleSmallerClick() {
+function handlerSmallerClick() {
   currentScale = currentScale - 1 >= 0 ? currentScale -= 1 : currentScale;
   setScalePicture(SCALE_OPTIONS[currentScale]);
 }
 
-function handleBiggerClick() {
+function handlerBiggerClick() {
   currentScale = currentScale + 1 < SCALE_OPTIONS.length ? currentScale += 1 : currentScale;
   setScalePicture(SCALE_OPTIONS[currentScale]);
 }
 
-export function initialScalePicture() {
-  smaller.addEventListener('click', handleSmallerClick);
-  bigger.addEventListener('click', handleBiggerClick);
+export function initScalePicture() {
+  smaller.addEventListener('click', handlerSmallerClick);
+  bigger.addEventListener('click', handlerBiggerClick);
 }
 
 export function removeScalePicture() {
   currentScale = SCALE_OPTIONS.length - 1;
   setScalePicture(SCALE_OPTIONS[currentScale]);
-  smaller.removeEventListener('click', handleSmallerClick);
-  bigger.removeEventListener('click', handleBiggerClick);
+  smaller.removeEventListener('click', handlerSmallerClick);
+  bigger.removeEventListener('click', handlerBiggerClick);
 }

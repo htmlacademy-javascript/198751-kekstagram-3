@@ -15,35 +15,35 @@ function showModal(evt, modalElementPicture, target, arrayPhotos) {
 
   const closeButton = modalElementPicture.querySelector('.big-picture__cancel');
 
-  function onClose() {
+  function handlerClose() {
     toggleModal(modalElementPicture);
-    closeButton.removeEventListener('click', handleClickClose);
-    document.removeEventListener('keydown', handleKeyPress);
+    closeButton.removeEventListener('click', handlerClickClose);
+    document.removeEventListener('keydown', handlerKeyPress);
     removeCommentsLoaderListener();
   }
 
-  function handleClickClose() {
-    onClose();
+  function handlerClickClose() {
+    handlerClose();
   }
 
-  function handleKeyPress(evtKeyPress) {
+  function handlerKeyPress(evtKeyPress) {
     if (evtKeyPress.key === 'Escape') {
-      onClose();
+      handlerClose();
     }
   }
 
-  document.addEventListener('keydown', handleKeyPress);
-  closeButton.addEventListener('click', handleClickClose);
+  document.addEventListener('keydown', handlerKeyPress);
+  closeButton.addEventListener('click', handlerClickClose);
 }
 
-export function eventListenerPicture(picturesContainer, arrayPhotos, modalElementPicture) {
+export function addPictureClickListener(picturesContainer, arrayPhotos, modalElementPicture) {
 
-  function handleClickGallery(evt) {
+  function handlerClickGallery(evt) {
     const target = evt.target;
     if (target.closest('.picture')) {
       showModal(evt, modalElementPicture, target, arrayPhotos);
     }
   }
 
-  picturesContainer.addEventListener('click', handleClickGallery);
+  picturesContainer.addEventListener('click', handlerClickGallery);
 }

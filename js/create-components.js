@@ -14,9 +14,9 @@ export function createPicture(photoObject) {
   imagesElement.src = photoObject.url;
   imagesElement.alt = photoObject.description;
 
-  likesElement.innerText = photoObject.likes;
+  likesElement.textContent = photoObject.likes;
 
-  commentsElement.innerText = photoObject.comments.length;
+  commentsElement.textContent = photoObject.comments.length;
 
   return pictureElementTemplate;
 }
@@ -34,7 +34,7 @@ export function createCommentElement(url, author, text) {
 
   const socialText = document.createElement('p');
   socialText.classList.add('social__text');
-  socialText.innerText = text;
+  socialText.textContent = text;
 
   item.append(avatar);
   item.append(socialText);
@@ -68,29 +68,29 @@ export function createGalleryContent(modalElementPicture, currentPhoto) {
   let startComments = 0;
   let endComments = startComments + socialCommentShownCountContent;
 
-  likesCount.innerText = currentPhoto.likes;
-  socialCaption.innerText = currentPhoto.description;
+  likesCount.textContent = currentPhoto.likes;
+  socialCaption.textContent = currentPhoto.description;
 
-  socialCommentShownCount.innerText = socialCommentShownCountContent;
+  socialCommentShownCount.textContent = socialCommentShownCountContent;
 
-  socialCommentTotalCount.innerText = commentsList.length;
+  socialCommentTotalCount.textContent = commentsList.length;
 
   commentsLoader.classList.toggle('hidden', socialCommentShownCountContent === commentsList.length);
 
-  function handleCommentsLoader() {
+  function handlerCommentsLoader() {
     socialCommentShownCountContent = socialCommentShownCountContent + DEFAULT_COUNT_COMMENTS > commentsList.length ? commentsList.length : socialCommentShownCountContent + DEFAULT_COUNT_COMMENTS;
-    socialCommentShownCount.innerText = socialCommentShownCountContent;
+    socialCommentShownCount.textContent = socialCommentShownCountContent;
     startComments = endComments;
     endComments = socialCommentShownCountContent;
     socialCommentsList.append(createCommentsList(startComments, endComments, commentsList, commentsListFragment));
     commentsLoader.classList.toggle('hidden', socialCommentShownCountContent === commentsList.length);
   }
 
-  commentsLoader.addEventListener('click', handleCommentsLoader);
+  commentsLoader.addEventListener('click', handlerCommentsLoader);
 
   socialCommentsList.append(createCommentsList(startComments, endComments, commentsList, commentsListFragment));
 
   return function () {
-    commentsLoader.removeEventListener('click', handleCommentsLoader);
+    commentsLoader.removeEventListener('click', handlerCommentsLoader);
   };
 }

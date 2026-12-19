@@ -1,18 +1,18 @@
 import { createPicture } from './create-components.js';
-import { eventListenerPicture } from './event-listener-picture.js';
+import { addPictureClickListener } from './event-listener-picture.js';
 import { toggleClass, shuffle, throttle } from './util.js';
 import { RANDOM_COUNT } from './const.js';
 
 const picturesContainer = document.querySelector('.pictures');
-const classNameImgFiltersButtonActive = 'img-filters__button--active';
+const CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE = 'img-filters__button--active';
 
 function render(arrayPhotos) {
   const picturesListFragment = document.createDocumentFragment();
 
-  const oldPicture = document.querySelectorAll('.picture');
+  const oldPictures = document.querySelectorAll('.picture');
 
-  for (const pic of oldPicture) {
-    pic.remove();
+  for (const picture of oldPictures) {
+    picture.remove();
   }
 
   arrayPhotos.forEach((element) => {
@@ -23,7 +23,7 @@ function render(arrayPhotos) {
 
 }
 
-function filterDiscussed(arrayPhotos) {
+function sortByCommentsCount(arrayPhotos) {
   return arrayPhotos.slice().sort((a, b) => b.comments.length - a.comments.length);
 }
 
@@ -32,39 +32,39 @@ export function renderPicture(arrayPhotos) {
   const modalElementPicture = document.querySelector('.big-picture');
   toggleClass(imgFilters, 'img-filters--inactive', false);
   render(arrayPhotos);
-  eventListenerPicture(picturesContainer, arrayPhotos, modalElementPicture);
+  addPictureClickListener(picturesContainer, arrayPhotos, modalElementPicture);
 
-  const throttleHandleFilters = throttle((button) => {
+  const throttleHandlerFilters = throttle((button) => {
     if (button.classList.contains('img-filters__button--active') && button.id !== 'filter-random') {
       return;
     }
-    imgFilters.querySelector(`.${classNameImgFiltersButtonActive}`).classList.remove(classNameImgFiltersButtonActive);
+    imgFilters.querySelector(`.${CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE}`).classList.remove(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
 
     if (button.id === 'filter-default') {
       render(arrayPhotos);
-      button.classList.add(classNameImgFiltersButtonActive);
+      button.classList.add(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
     }
 
     if (button.id === 'filter-random') {
       render(shuffle(arrayPhotos).slice(0, RANDOM_COUNT));
-      button.classList.add(classNameImgFiltersButtonActive);
+      button.classList.add(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
     }
 
     if (button.id === 'filter-discussed') {
-      render(filterDiscussed(arrayPhotos));
-      button.classList.add(classNameImgFiltersButtonActive);
+      render(sortByCommentsCount(arrayPhotos));
+      button.classList.add(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
     }
   }, 500);
 
-  function handleClickFiltres(evt) {
+  function HandlerClickFiltres(evt) {
     const button = evt.target.closest('.img-filters__button');
 
     if (button === null) {
       return;
     }
 
-    throttleHandleFilters(button);
+    throttleHandlerFilters(button);
   }
 
-  imgFilters.addEventListener('click', handleClickFiltres);
+  imgFilters.addEventListener('click', HandlerClickFiltres);
 }
