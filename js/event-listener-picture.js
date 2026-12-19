@@ -6,14 +6,13 @@ import { toggleClassForModal, toggleModal } from './util.js';
 function showModal(evt, modalElementPicture, target, arrayPhotos) {
   evt.preventDefault();
   toggleClassForModal(modalElementPicture);
+  const closeButton = modalElementPicture.querySelector('.big-picture__cancel');
 
   const link = target.closest('.picture');
   const id = link.id;
   const currentPhoto = arrayPhotos[id];
 
-  const removeCommentsLoaderListener = createGalleryContent(modalElementPicture, currentPhoto);
-
-  const closeButton = modalElementPicture.querySelector('.big-picture__cancel');
+  const removeCommentsLoaderListener = createGalleryContent(currentPhoto);
 
   function handlerClose() {
     toggleModal(modalElementPicture);

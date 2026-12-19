@@ -27,9 +27,10 @@ function sortByCommentsCount(arrayPhotos) {
   return arrayPhotos.slice().sort((a, b) => b.comments.length - a.comments.length);
 }
 
+const imgFilters = document.querySelector('.img-filters');
+const modalElementPicture = document.querySelector('.big-picture');
+
 export function renderPicture(arrayPhotos) {
-  const imgFilters = document.querySelector('.img-filters');
-  const modalElementPicture = document.querySelector('.big-picture');
   toggleClass(imgFilters, 'img-filters--inactive', false);
   render(arrayPhotos);
   addPictureClickListener(picturesContainer, arrayPhotos, modalElementPicture);
