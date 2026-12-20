@@ -1,96 +1,100 @@
 import { DEFAULT_COUNT_COMMENTS } from './const.js';
 
-export function createPicture(photoObject) {
-  const pictureElementTemplate = document.querySelector('#picture').content
-    .querySelector('.picture')
-    .cloneNode(true);
+const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
 
-  pictureElementTemplate.id = photoObject.id;
+const bigPictureImageElement = document.querySelector('.big-picture__img img');
+const likesCountElement = document.querySelector('.likes-count');
+const socialCaptionElement = document.querySelector('.social__caption');
+const commentsLoaderButton = document.querySelector('.comments-loader');
+const socialCommentShownCountElement = document.querySelector('.social__comment-shown-count');
+const socialCommentTotalCountElement = document.querySelector('.social__comment-total-count');
+const socialCommentsList = document.querySelector('.social__comments');
 
-  const imagesElement = pictureElementTemplate.querySelector('.picture__img');
-  const likesElement = pictureElementTemplate.querySelector('.picture__likes');
-  const commentsElement = pictureElementTemplate.querySelector('.picture__comments');
+export const createPicture = (photoObject) => {
+  const pictureElement = pictureTemplate.cloneNode(true);
+  pictureElement.id = photoObject.id;
 
-  imagesElement.src = photoObject.url;
-  imagesElement.alt = photoObject.description;
+  const pictureImageElement = pictureElement.querySelector('.picture__img');
+  const pictureLikesElement = pictureElement.querySelector('.picture__likes');
+  const pictureCommentsElement = pictureElement.querySelector('.picture__comments');
 
-  likesElement.innerText = photoObject.likes;
+  pictureImageElement.src = photoObject.url;
+  pictureImageElement.alt = photoObject.description;
 
-  commentsElement.innerText = photoObject.comments.length;
+  pictureLikesElement.textContent = photoObject.likes;
 
-  return pictureElementTemplate;
-}
+  pictureCommentsElement.textContent = photoObject.comments.length;
 
-export function createCommentElement(url, author, text) {
-  const item = document.createElement('li');
-  item.classList.add('social__comment');
+  return pictureElement;
+};
 
-  const avatar = document.createElement('img');
-  avatar.classList.add('social__picture');
-  avatar.src = url;
-  avatar.alt = author;
-  avatar.setAttribute('width', '35');
-  avatar.setAttribute('height', '35');
+export const createCommentElement = (url, author, text) => {
+  const commentElement = document.createElement('li');
+  commentElement.classList.add('social__comment');
 
-  const socialText = document.createElement('p');
-  socialText.classList.add('social__text');
-  socialText.innerText = text;
+  const avatarImageElement = document.createElement('img');
+  avatarImageElement.classList.add('social__picture');
+  avatarImageElement.src = url;
+  avatarImageElement.alt = author;
+  avatarImageElement.setAttribute('width', '35');
+  avatarImageElement.setAttribute('height', '35');
 
-  item.append(avatar);
-  item.append(socialText);
+  const socialTextElement = document.createElement('p');
+  socialTextElement.classList.add('social__text');
+  socialTextElement.textContent = text;
 
-  return item;
-}
+  commentElement.append(avatarImageElement);
+  commentElement.append(socialTextElement);
 
-export function createCommentsList(startComments, endComments, commentsList, fragment) {
-  for (let i = startComments; i < endComments; i++) {
-    fragment.append(createCommentElement(commentsList[i].avatar, commentsList[i].name, commentsList[i].message));
-  }
+  return commentElement;
+};
 
-  return fragment;
-}
+export const createCommentsList = (startComments, endComments, commentsList, commentsFragment) => {
+  commentsList.slice(startComments, endComments).forEach((comment) => {
+    commentsFragment.append(createCommentElement(comment.avatar, comment.name, comment.message));
+  });
 
-export function createGalleryContent(modalElementPicture, currentPhoto) {
-  const bigPictureImages = modalElementPicture.querySelector('.big-picture__img img');
-  bigPictureImages.src = currentPhoto.url;
-  bigPictureImages.alt = currentPhoto.description;
+  return commentsFragment;
+};
 
-  const likesCount = modalElementPicture.querySelector('.likes-count');
-  const socialCaption = modalElementPicture.querySelector('.social__caption');
-  const commentsLoader = modalElementPicture.querySelector('.comments-loader');
+export const createGalleryContent = (currentPhoto) => {
+  bigPictureImageElement.src = currentPhoto.url;
+  bigPictureImageElement.alt = currentPhoto.description;
+
   const commentsList = currentPhoto.comments;
-  let socialCommentShownCountContent = commentsList.length > DEFAULT_COUNT_COMMENTS ? DEFAULT_COUNT_COMMENTS : commentsList.length;
-  const socialCommentShownCount = modalElementPicture.querySelector('.social__comment-shown-count');
-  const socialCommentTotalCount = modalElementPicture.querySelector('.social__comment-total-count');
-  const socialCommentsList = modalElementPicture.querySelector('.social__comments');
+  let socialCommentShownCountElementContent = commentsList.length > DEFAULT_COUNT_COMMENTS ? DEFAULT_COUNT_COMMENTS : commentsList.length;
   socialCommentsList.innerHTML = '';
   const commentsListFragment = document.createDocumentFragment();
   let startComments = 0;
-  let endComments = startComments + socialCommentShownCountContent;
+  let endComments = startComments + socialCommentShownCountElementContent;
 
-  likesCount.innerText = currentPhoto.likes;
-  socialCaption.innerText = currentPhoto.description;
+  const toggleButtonShow = () => {
+    commentsLoaderButton.classList.toggle('hidden', socialCommentShownCountElementContent === commentsList.length);
+  };
 
-  socialCommentShownCount.innerText = socialCommentShownCountContent;
+  likesCountElement.textContent = currentPhoto.likes;
+  socialCaptionElement.textContent = currentPhoto.description;
 
-  socialCommentTotalCount.innerText = commentsList.length;
+  socialCommentShownCountElement.textContent = socialCommentShownCountElementContent;
 
-  commentsLoader.classList.toggle('hidden', socialCommentShownCountContent === commentsList.length);
+  socialCommentTotalCountElement.textContent = commentsList.length;
 
-  function handleCommentsLoader() {
-    socialCommentShownCountContent = socialCommentShownCountContent + DEFAULT_COUNT_COMMENTS > commentsList.length ? commentsList.length : socialCommentShownCountContent + DEFAULT_COUNT_COMMENTS;
-    socialCommentShownCount.innerText = socialCommentShownCountContent;
+  toggleButtonShow(socialCommentShownCountElementContent);
+
+  const handlercommentsLoaderButton = () => {
+    socialCommentShownCountElementContent = socialCommentShownCountElementContent + DEFAULT_COUNT_COMMENTS > commentsList.length ? commentsList.length : socialCommentShownCountElementContent + DEFAULT_COUNT_COMMENTS;
+    socialCommentShownCountElement.textContent = socialCommentShownCountElementContent;
     startComments = endComments;
-    endComments = socialCommentShownCountContent;
+    endComments = socialCommentShownCountElementContent;
     socialCommentsList.append(createCommentsList(startComments, endComments, commentsList, commentsListFragment));
-    commentsLoader.classList.toggle('hidden', socialCommentShownCountContent === commentsList.length);
-  }
+    toggleButtonShow(socialCommentShownCountElementContent);
+  };
 
-  commentsLoader.addEventListener('click', handleCommentsLoader);
+  commentsLoaderButton.addEventListener('click', handlercommentsLoaderButton);
 
   socialCommentsList.append(createCommentsList(startComments, endComments, commentsList, commentsListFragment));
 
-  return function () {
-    commentsLoader.removeEventListener('click', handleCommentsLoader);
+  return () => {
+    commentsLoaderButton.removeEventListener('click', handlercommentsLoaderButton);
   };
-}
+};

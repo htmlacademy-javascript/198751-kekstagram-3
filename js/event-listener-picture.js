@@ -1,49 +1,48 @@
 import { createGalleryContent } from './create-components.js';
-import { toggleClassForModal, toggleModal } from './util.js';
+import { toggleClassForModal } from './util.js';
 
-// Модальное окно галлереи
+const pictureModalElement = document.querySelector('.big-picture');
+const closeButton = pictureModalElement.querySelector('.big-picture__cancel');
 
-function showModal(evt, modalElementPicture, target, arrayPhotos) {
+const showModal = (evt, target, arrayPhotos) => {
   evt.preventDefault();
-  toggleClassForModal(modalElementPicture);
+  toggleClassForModal(pictureModalElement);
 
-  const link = target.closest('.picture');
-  const id = link.id;
+  const pictureElement = target.closest('.picture');
+  const id = pictureElement.id;
   const currentPhoto = arrayPhotos[id];
 
-  const removeCommentsLoaderListener = createGalleryContent(modalElementPicture, currentPhoto);
+  const removeCommentsLoaderListener = createGalleryContent(currentPhoto);
 
-  const closeButton = modalElementPicture.querySelector('.big-picture__cancel');
+  const handlerClickClose = () => {
+    handlerClose();
+  };
 
-  function onClose() {
-    toggleModal(modalElementPicture);
-    closeButton.removeEventListener('click', handleClickClose);
-    document.removeEventListener('keydown', handleKeyPress);
+  const handlerKeyPress = (evtKeyPress) => {
+    if (evtKeyPress.key === 'Escape') {
+      handlerClose();
+    }
+  };
+
+  function handlerClose () {
+    toggleClassForModal(pictureModalElement);
+    closeButton.removeEventListener('click', handlerClickClose);
+    document.removeEventListener('keydown', handlerKeyPress);
     removeCommentsLoaderListener();
   }
 
-  function handleClickClose() {
-    onClose();
-  }
+  document.addEventListener('keydown', handlerKeyPress);
+  closeButton.addEventListener('click', handlerClickClose);
+};
 
-  function handleKeyPress(evtKeyPress) {
-    if (evtKeyPress.key === 'Escape') {
-      onClose();
-    }
-  }
+export const addPictureClickListener = (picturesContainer, arrayPhotos) => {
 
-  document.addEventListener('keydown', handleKeyPress);
-  closeButton.addEventListener('click', handleClickClose);
-}
-
-export function eventListenerPicture(picturesContainer, arrayPhotos, modalElementPicture) {
-
-  function handleClickGallery(evt) {
+  const handlerClickGallery = (evt) => {
     const target = evt.target;
     if (target.closest('.picture')) {
-      showModal(evt, modalElementPicture, target, arrayPhotos);
+      showModal(evt, target, arrayPhotos);
     }
-  }
+  };
 
-  picturesContainer.addEventListener('click', handleClickGallery);
-}
+  picturesContainer.addEventListener('click', handlerClickGallery);
+};

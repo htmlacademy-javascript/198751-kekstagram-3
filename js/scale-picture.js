@@ -1,35 +1,37 @@
-import { SCALE_OPTIONS } from './const.js';
+import { SCALE_OPTIONS, PERCENT_MULTIPLIER } from './const.js';
 
-const smaller = document.querySelector('.scale__control--smaller');
-const bigger = document.querySelector('.scale__control--bigger');
-const scaleControlValue = document.querySelector('.scale__control--value');
-const imgUploadPreview = document.querySelector('.img-upload__preview img');
+const smallerButton = document.querySelector('.scale__control--smaller');
+const biggerButton = document.querySelector('.scale__control--bigger');
+const scaleControlValueInput = document.querySelector('.scale__control--value');
+const imgUploadPreviewImage = document.querySelector('.img-upload__preview img');
 
 let currentScale = SCALE_OPTIONS.length - 1;
 
-function setScalePicture(value) {
-  imgUploadPreview.style.transform = `scale(${value})`;
-  scaleControlValue.value = `${value * 100}%`;
-}
+const setScalePicture = (value) => {
+  imgUploadPreviewImage.style.transform = `scale(${value})`;
+  scaleControlValueInput.value = `${value * PERCENT_MULTIPLIER}%`;
+};
 
-function handleSmallerClick() {
-  currentScale = currentScale - 1 >= 0 ? currentScale -= 1 : currentScale;
+const handlerScaleButtonClick = (evt) => {
+  const step = evt.currentTarget === smallerButton ? -1 : 1;
+  const nextScale = currentScale + step;
+
+  if (nextScale < 0 || nextScale >= SCALE_OPTIONS.length) {
+    return;
+  }
+
+  currentScale = nextScale;
   setScalePicture(SCALE_OPTIONS[currentScale]);
-}
+};
 
-function handleBiggerClick() {
-  currentScale = currentScale + 1 < SCALE_OPTIONS.length ? currentScale += 1 : currentScale;
-  setScalePicture(SCALE_OPTIONS[currentScale]);
-}
+export const initScalePicture = () => {
+  smallerButton.addEventListener('click', handlerScaleButtonClick);
+  biggerButton.addEventListener('click', handlerScaleButtonClick);
+};
 
-export function initialScalePicture() {
-  smaller.addEventListener('click', handleSmallerClick);
-  bigger.addEventListener('click', handleBiggerClick);
-}
-
-export function removeScalePicture() {
+export const removeScalePicture = () => {
   currentScale = SCALE_OPTIONS.length - 1;
   setScalePicture(SCALE_OPTIONS[currentScale]);
-  smaller.removeEventListener('click', handleSmallerClick);
-  bigger.removeEventListener('click', handleBiggerClick);
-}
+  smallerButton.removeEventListener('click', handlerScaleButtonClick);
+  biggerButton.removeEventListener('click', handlerScaleButtonClick);
+};

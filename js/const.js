@@ -46,15 +46,13 @@ export const SLIDER_SETTINGS_LIST = {
 
 export const ALL_OPTIONS_SLIDER_SETTINGS = {
   format: {
-    to: function (value) {
+    to: (value) => {
       if (Number.isInteger(value)) {
         return value.toFixed(0);
       }
       return value.toFixed(1);
     },
-    from: function (value) {
-      return parseFloat(value);
-    },
+    from: (value) => parseFloat(value)
   },
   connect: 'lower'
 };
@@ -87,12 +85,12 @@ export const SCALE_OPTIONS = [0.25, 0.5, 0.75, 1];
 
 export const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram';
 
-export const ROUTE = {
+export const Route = {
   GET_DATA: '/data',
   SEND_DATA: '/',
 };
 
-export const METHOD = {
+export const Method = {
   GET: 'GET',
   POST: 'POST',
 };
@@ -100,3 +98,17 @@ export const METHOD = {
 export const RANDOM_COUNT = 10;
 
 export const FILE_TYPES = ['jpg', 'jpeg', 'png'];
+
+export const DELAY_SHOW_MESSAGE = 5000;
+
+export const DELAY_THROTTLE = 500;
+
+export const MIN_HASHTAG_LENGTH = 1;
+
+export const MAX_HASHTAG_LENGTH = 19;
+
+export const MAX_HASHTAGS_COUNT = 5;
+
+export const MAX_DESCRIPTION_LENGTH = 140;
+
+export const PERCENT_MULTIPLIER = 100;

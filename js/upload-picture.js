@@ -1,62 +1,62 @@
-import { toggleModal, isMessageTemplateOpen } from './util.js';
+import { toggleClassForModal, isMessageTemplateOpen } from './util.js';
 import { initValidateForm } from './user-form.js';
-import { initialRangeSlider } from './range-slider.js';
-import { initialScalePicture, removeScalePicture } from './scale-picture.js';
+import { initRangeSlider } from './range-slider.js';
+import { initScalePicture, removeScalePicture } from './scale-picture.js';
 import { showPreview } from './show-preview.js';
 
-const overlay = document.querySelector('.img-upload__overlay');
+const uploadOverlayElement = document.querySelector('.img-upload__overlay');
 const imgUploadInput = document.querySelector('.img-upload__input');
-const imgUploadCancel = document.querySelector('.img-upload__cancel');
-const textHashtags = document.querySelector('.text__hashtags');
-const textDescription = document.querySelector('.text__description');
+const imgUploadCancelButton = document.querySelector('.img-upload__cancel');
+const textHashtagsInput = document.querySelector('.text__hashtags');
+const textDescriptionInput = document.querySelector('.text__description');
 let removeListenerRangeSlider;
 
-const pristine = initValidateForm(onClose);
+const pristine = initValidateForm(handleClose);
 
-function handleStopPagination(evt) {
-  evt.stopPropagation();
-}
-
-export function onClose() {
-  toggleModal(overlay);
+export function handleClose() {
+  toggleClassForModal(uploadOverlayElement);
   removeListenerRangeSlider();
-  imgUploadCancel.removeEventListener('click', handleImgUploadCancel);
-  document.removeEventListener('keydown', handleKeyPress);
+  imgUploadCancelButton.removeEventListener('click', handlerImgUploadCancelButton);
+  document.removeEventListener('keydown', handlerKeyPress);
   pristine.reset();
   imgUploadInput.value = '';
-  textHashtags.value = '';
-  textDescription.value = '';
-  textHashtags.removeEventListener('keydown', handleStopPagination);
-  textDescription.removeEventListener('keydown', handleStopPagination);
+  textHashtagsInput.value = '';
+  textDescriptionInput.value = '';
+  textHashtagsInput.removeEventListener('keydown', handlerStopPagination);
+  textDescriptionInput.removeEventListener('keydown', handlerStopPagination);
   removeScalePicture();
 }
 
-function handleImgUploadCancel() {
-  onClose();
+function handlerStopPagination(evt) {
+  evt.stopPropagation();
 }
 
-function handleKeyPress(evt) {
+function handlerImgUploadCancelButton() {
+  handleClose();
+}
+
+function handlerKeyPress(evt) {
   if (evt.key === 'Escape' && !isMessageTemplateOpen()) {
-    onClose();
+    handleClose();
   }
 }
 
-function handleChangeUploadInput(evt) {
+const handlerChangeUploadInput = (evt) => {
   if (evt.target.value) {
     const isShow = showPreview(evt.target);
     if (!isShow) {
       return;
     }
-    toggleModal(overlay);
-    removeListenerRangeSlider = initialRangeSlider();
-    imgUploadCancel.addEventListener('click', handleImgUploadCancel);
-    document.addEventListener('keydown', handleKeyPress);
-    textHashtags.addEventListener('keydown', handleStopPagination);
-    textDescription.addEventListener('keydown', handleStopPagination);
-    initialScalePicture();
+    toggleClassForModal(uploadOverlayElement);
+    removeListenerRangeSlider = initRangeSlider();
+    imgUploadCancelButton.addEventListener('click', handlerImgUploadCancelButton);
+    document.addEventListener('keydown', handlerKeyPress);
+    textHashtagsInput.addEventListener('keydown', handlerStopPagination);
+    textDescriptionInput.addEventListener('keydown', handlerStopPagination);
+    initScalePicture();
   }
-}
+};
 
-export function uploadPicture() {
-  imgUploadInput.addEventListener('change', handleChangeUploadInput);
-}
+export const uploadPicture = () => {
+  imgUploadInput.addEventListener('change', handlerChangeUploadInput);
+};
