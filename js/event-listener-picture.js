@@ -1,5 +1,5 @@
 import { createGalleryContent } from './create-components.js';
-import { toggleClassForModal, toggleModal } from './util.js';
+import { toggleClassForModal } from './util.js';
 
 const pictureModalElement = document.querySelector('.big-picture');
 const closeButton = pictureModalElement.querySelector('.big-picture__cancel');
@@ -14,26 +14,26 @@ const showModal = (evt, target, arrayPhotos) => {
 
   const removeCommentsLoaderListener = createGalleryContent(currentPhoto);
 
-  const handlerClose = () => {
-    toggleModal(pictureModalElement);
-    closeButton.removeEventListener('click', handlerClickClose);
-    document.removeEventListener('keydown', handlerKeyPress);
-    removeCommentsLoaderListener();
-  }
-
   const handlerClickClose = () => {
     handlerClose();
-  }
+  };
 
   const handlerKeyPress = (evtKeyPress) => {
     if (evtKeyPress.key === 'Escape') {
       handlerClose();
     }
+  };
+
+  function handlerClose () {
+    toggleClassForModal(pictureModalElement);
+    closeButton.removeEventListener('click', handlerClickClose);
+    document.removeEventListener('keydown', handlerKeyPress);
+    removeCommentsLoaderListener();
   }
 
   document.addEventListener('keydown', handlerKeyPress);
   closeButton.addEventListener('click', handlerClickClose);
-}
+};
 
 export const addPictureClickListener = (picturesContainer, arrayPhotos) => {
 
@@ -42,7 +42,7 @@ export const addPictureClickListener = (picturesContainer, arrayPhotos) => {
     if (target.closest('.picture')) {
       showModal(evt, target, arrayPhotos);
     }
-  }
+  };
 
   picturesContainer.addEventListener('click', handlerClickGallery);
-}
+};

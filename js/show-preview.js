@@ -12,9 +12,9 @@ export const showPreview = (target) => {
     const URLPreview = URL.createObjectURL(file);
     imgUploadPreviewImage.src = URLPreview;
 
-    for (const preview of effectsPreviewList) {
+    effectsPreviewList.forEach((preview) => {
       preview.style.backgroundImage = `url(${URLPreview})`;
-    }
+    });
   }
 
   return matches;

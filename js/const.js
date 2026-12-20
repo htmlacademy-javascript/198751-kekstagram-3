@@ -52,9 +52,7 @@ export const ALL_OPTIONS_SLIDER_SETTINGS = {
       }
       return value.toFixed(1);
     },
-    from: (value) => {
-      return parseFloat(value);
-    },
+    from: (value) => parseFloat(value)
   },
   connect: 'lower'
 };
@@ -100,3 +98,17 @@ export const method = {
 export const RANDOM_COUNT = 10;
 
 export const FILE_TYPES = ['jpg', 'jpeg', 'png'];
+
+export const DELAY_SHOW_MESSAGE = 5000;
+
+export const DELAY_THROTTLE = 500;
+
+export const MIN_HASHTAG_LENGTH = 1;
+
+export const MAX_HASHTAG_LENGTH = 19;
+
+export const MAX_HASHTAGS_COUNT = 5;
+
+export const MAX_DESCRIPTION_LENGTH = 140;
+
+export const PERCENT_MULTIPLIER = 100;

@@ -1,6 +1,6 @@
 const load = async (baseUrl, route, method, body) => {
   try {
-    const response = await fetch(`${baseUrl}${route}`, {method, body});
+    const response = await fetch(`${baseUrl}${route}`, { method, body });
     if (!response.ok) {
       throw new Error();
     }
@@ -8,12 +8,8 @@ const load = async (baseUrl, route, method, body) => {
   } catch {
     throw new Error();
   }
-}
+};
 
-export const getData = async (baseUrl, route, method) => {
-  return await load(baseUrl, route, method);
-}
+export const getData = async (baseUrl, route, method) => await load(baseUrl, route, method);
 
-export const setData = async (baseUrl, route, method, body) => {
-  return await load(baseUrl, route, method, body);
-}
+export const setData = async (baseUrl, route, method, body) => await load(baseUrl, route, method, body);

@@ -1,35 +1,25 @@
+import { DELAY_SHOW_MESSAGE } from './const.js';
+
 export const toggleClassForModal = (modalElement) => {
   document.body.classList.toggle('modal-open');
   modalElement.classList.toggle('hidden');
-}
-
-export const toggleModal = (modalElement) => {
-  toggleClassForModal(modalElement);
-}
+};
 
 export const toggleShow = (element, isHidden) => {
   element.classList.toggle('hidden', isHidden);
-}
+};
 
-export const isMessageTemplateOpen = () => {
-  return Boolean(document.querySelector('.success') || document.querySelector('.error'));
-}
+export const isMessageTemplateOpen = () => Boolean(document.querySelector('.success') || document.querySelector('.error'));
 
 export const setMessageTemplate = (template) => {
   document.body.append(template);
   const closeButton = template.querySelector('.success__button') || template.querySelector('.error__button') || null;
   const innerElement = template.querySelector('.success__inner') || template.querySelector('.error__inner') || null;
 
-  const removeMessageTemplate = () => {
-    template.remove();
-    document.removeEventListener('keydown', handlerKeyPress);
-    document.removeEventListener('click', handlerClick);
-  }
-
   if (closeButton === null) {
     return setTimeout(() => {
       removeMessageTemplate();
-    }, 5000);
+    }, DELAY_SHOW_MESSAGE);
   }
 
   const handlerClick = (evt) => {
@@ -38,17 +28,23 @@ export const setMessageTemplate = (template) => {
     if (target === closeButton || !innerElement.contains(target)) {
       removeMessageTemplate();
     }
-  }
+  };
 
   const handlerKeyPress = (evtKeyPress) => {
     if (evtKeyPress.key === 'Escape') {
       removeMessageTemplate();
     }
+  };
+
+  function removeMessageTemplate() {
+    template.remove();
+    document.removeEventListener('keydown', handlerKeyPress);
+    document.removeEventListener('click', handlerClick);
   }
 
   document.addEventListener('keydown', handlerKeyPress);
   document.addEventListener('click', handlerClick);
-}
+};
 
 export const throttle = (callback, delayBetweenFrames) => {
   let lastTime = 0;
@@ -61,11 +57,11 @@ export const throttle = (callback, delayBetweenFrames) => {
       lastTime = now;
     }
   };
-}
+};
 
 export const toggleClass = (element, className, isShow) => {
   element.classList.toggle(className, isShow);
-}
+};
 
 export const shuffle = (array) => {
   array = [...array];
@@ -77,4 +73,4 @@ export const shuffle = (array) => {
   }
 
   return array;
-}
+};

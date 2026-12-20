@@ -1,7 +1,7 @@
 import { createPicture } from './create-components.js';
 import { addPictureClickListener } from './event-listener-picture.js';
 import { toggleClass, shuffle, throttle } from './util.js';
-import { RANDOM_COUNT } from './const.js';
+import { RANDOM_COUNT, DELAY_THROTTLE } from './const.js';
 
 const picturesContainer = document.querySelector('.pictures');
 const CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE = 'img-filters__button--active';
@@ -12,49 +12,47 @@ const render = (arrayPhotos) => {
 
   const oldPictures = document.querySelectorAll('.picture');
 
-  for (const picture of oldPictures) {
+  oldPictures.forEach((picture) => {
     picture.remove();
-  }
+  });
 
   arrayPhotos.forEach((element) => {
     picturesListFragment.append(createPicture(element));
   });
 
   picturesContainer.append(picturesListFragment);
+};
 
-}
+const sortByCommentsCount = (arrayPhotos) => arrayPhotos.slice().sort((a, b) => b.comments.length - a.comments.length);
 
-const sortByCommentsCount = (arrayPhotos) => {
-  return arrayPhotos.slice().sort((a, b) => b.comments.length - a.comments.length);
-}
+const throttleHandlerFilters = throttle((button, filters) => {
+  if (button.classList.contains(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE) && button.id !== 'filter-random') {
+    return;
+  }
+
+  const getPictures = filters[button.id];
+
+  if (getPictures === undefined) {
+    return;
+  }
+
+  imgFiltersElement.querySelector(`.${CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE}`).classList.remove(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
+
+  render(getPictures());
+  button.classList.add(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
+}, DELAY_THROTTLE);
 
 export const renderPicture = (arrayPhotos) => {
   toggleClass(imgFiltersElement, 'img-filters--inactive', false);
   render(arrayPhotos);
   addPictureClickListener(picturesContainer, arrayPhotos);
 
-  const throttleHandlerFilters = throttle((button) => {
-    if (button.classList.contains('img-filters__button--active') && button.id !== 'filter-random') {
-      return;
-    }
 
-    imgFiltersElement.querySelector(`.${CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE}`).classList.remove(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
-
-    if (button.id === 'filter-default') {
-      render(arrayPhotos);
-      button.classList.add(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
-    }
-
-    if (button.id === 'filter-random') {
-      render(shuffle(arrayPhotos).slice(0, RANDOM_COUNT));
-      button.classList.add(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
-    }
-
-    if (button.id === 'filter-discussed') {
-      render(sortByCommentsCount(arrayPhotos));
-      button.classList.add(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
-    }
-  }, 500);
+  const filters = {
+    'filter-default': () => arrayPhotos,
+    'filter-random': () => shuffle(arrayPhotos).slice(0, RANDOM_COUNT),
+    'filter-discussed': () => sortByCommentsCount(arrayPhotos),
+  };
 
   const HandlerClickFiltres = (evt) => {
     const button = evt.target.closest('.img-filters__button');
@@ -63,8 +61,8 @@ export const renderPicture = (arrayPhotos) => {
       return;
     }
 
-    throttleHandlerFilters(button);
-  }
+    throttleHandlerFilters(button, filters);
+  };
 
   imgFiltersElement.addEventListener('click', HandlerClickFiltres);
-}
+};

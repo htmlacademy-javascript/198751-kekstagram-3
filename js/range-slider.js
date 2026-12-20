@@ -1,5 +1,5 @@
 import { SLIDER_SETTINGS_LIST, FILTER_OPTIONS, ALL_OPTIONS_SLIDER_SETTINGS } from './const.js';
-import { toggleShow } from './util.js';
+import { toggleClass } from './util.js';
 
 const sliderElement = document.querySelector('.effect-level__slider');
 const effectsList = document.querySelector('.effects__list');
@@ -8,56 +8,56 @@ const imgUploadPreviewImage = document.querySelector('.img-upload__preview img')
 const effectLevelValueInput = document.querySelector('.effect-level__value');
 const effectsNoneInput = document.querySelector('.effects__radio[value="none"]');
 
-export const initRangeSlider = () => {
-  let sliderSettings = '';
-  let sliderSettingsName = '';
+let sliderSettings = '';
+let sliderSettingsName = '';
 
-  effectsNoneInput.checked = true;
+effectsNoneInput.checked = true;
 
-  toggleShow(effectLevelContainer, true);
+toggleClass(effectLevelContainer, 'hidden', true);
 
-  const updateNoUi = (value) => {
-    imgUploadPreviewImage.style.filter = `${FILTER_OPTIONS[sliderSettingsName]['filter']}(${value}${FILTER_OPTIONS[sliderSettingsName]['units']})`;
-    effectLevelValueInput.value = value;
+const updateNoUi = (value) => {
+  imgUploadPreviewImage.style.filter = `${FILTER_OPTIONS[sliderSettingsName]['filter']}(${value}${FILTER_OPTIONS[sliderSettingsName]['units']})`;
+  effectLevelValueInput.value = value;
+};
+
+const createNoUi = () => {
+  noUiSlider.create(sliderElement, { ...sliderSettings, ...ALL_OPTIONS_SLIDER_SETTINGS });
+  toggleClass(effectLevelContainer, 'hidden', false);
+  sliderElement.noUiSlider.set(sliderSettings.range.max);
+
+  sliderElement.noUiSlider.on('update', () => {
+    const value = sliderElement.noUiSlider.get();
+    updateNoUi(value);
+  });
+};
+
+const destroyNoUi = () => {
+  sliderElement.noUiSlider.destroy();
+  toggleClass(effectLevelContainer, 'hidden', true);
+  imgUploadPreviewImage.style.filter = '';
+  effectLevelValueInput.value = '';
+};
+
+const handlerChange = (evt) => {
+  if (evt.target.matches('.effects__radio')) {
+    sliderSettingsName = evt.target.value;
+    sliderSettings = SLIDER_SETTINGS_LIST[evt.target.value];
   }
 
-  const createNoUi = () => {
-    noUiSlider.create(sliderElement, { ...sliderSettings, ...ALL_OPTIONS_SLIDER_SETTINGS });
-    toggleShow(effectLevelContainer, false);
+  if (sliderSettings === null && sliderElement.noUiSlider) {
+    return destroyNoUi();
+  }
+
+  if (sliderElement.noUiSlider) {
+    sliderElement.noUiSlider.updateOptions(sliderSettings);
     sliderElement.noUiSlider.set(sliderSettings.range.max);
-
-    sliderElement.noUiSlider.on('update', () => {
-      const value = sliderElement.noUiSlider.get();
-      updateNoUi(value);
-    });
+    return;
   }
 
-  const destroyNoUi = () => {
-    sliderElement.noUiSlider.destroy();
-    toggleShow(effectLevelContainer, true);
-    imgUploadPreviewImage.style.filter = '';
-    effectLevelValueInput.value = '';
-  }
+  return createNoUi(sliderElement, sliderSettings);
+};
 
-  const handlerChange = (evt) => {
-    if (evt.target.matches('.effects__radio')) {
-      sliderSettingsName = evt.target.value;
-      sliderSettings = SLIDER_SETTINGS_LIST[evt.target.value];
-    }
-
-    if (sliderSettings === null && sliderElement.noUiSlider) {
-      return destroyNoUi();
-    }
-
-    if (sliderElement.noUiSlider) {
-      sliderElement.noUiSlider.updateOptions(sliderSettings);
-      sliderElement.noUiSlider.set(sliderSettings.range.max);
-      return;
-    }
-
-    return createNoUi(sliderElement, sliderSettings);
-  }
-
+export const initRangeSlider = () => {
   effectsList.addEventListener('change', handlerChange);
 
   const removeListenerRangeSlider = () => {
@@ -65,7 +65,7 @@ export const initRangeSlider = () => {
     if (sliderElement.noUiSlider) {
       destroyNoUi();
     }
-  }
+  };
 
   return removeListenerRangeSlider;
-}
+};

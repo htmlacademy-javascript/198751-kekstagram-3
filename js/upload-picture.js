@@ -1,4 +1,4 @@
-import { toggleModal, isMessageTemplateOpen } from './util.js';
+import { toggleClassForModal, isMessageTemplateOpen } from './util.js';
 import { initValidateForm } from './user-form.js';
 import { initRangeSlider } from './range-slider.js';
 import { initScalePicture, removeScalePicture } from './scale-picture.js';
@@ -11,8 +11,10 @@ const textHashtagsInput = document.querySelector('.text__hashtags');
 const textDescriptionInput = document.querySelector('.text__description');
 let removeListenerRangeSlider;
 
-export const onClose = () => {
-  toggleModal(uploadOverlayElement);
+const pristine = initValidateForm(onClose);
+
+export function onClose() {
+  toggleClassForModal(uploadOverlayElement);
   removeListenerRangeSlider();
   imgUploadCancelButton.removeEventListener('click', handlerImgUploadCancelButton);
   document.removeEventListener('keydown', handlerKeyPress);
@@ -25,17 +27,15 @@ export const onClose = () => {
   removeScalePicture();
 }
 
-const pristine = initValidateForm(onClose);
-
-const handlerStopPagination = (evt) => {
+function handlerStopPagination(evt) {
   evt.stopPropagation();
 }
 
-const handlerImgUploadCancelButton = () => {
+function handlerImgUploadCancelButton() {
   onClose();
 }
 
-const handlerKeyPress = (evt) => {
+function handlerKeyPress(evt) {
   if (evt.key === 'Escape' && !isMessageTemplateOpen()) {
     onClose();
   }
@@ -47,7 +47,7 @@ const handlerChangeUploadInput = (evt) => {
     if (!isShow) {
       return;
     }
-    toggleModal(uploadOverlayElement);
+    toggleClassForModal(uploadOverlayElement);
     removeListenerRangeSlider = initRangeSlider();
     imgUploadCancelButton.addEventListener('click', handlerImgUploadCancelButton);
     document.addEventListener('keydown', handlerKeyPress);
@@ -55,8 +55,8 @@ const handlerChangeUploadInput = (evt) => {
     textDescriptionInput.addEventListener('keydown', handlerStopPagination);
     initScalePicture();
   }
-}
+};
 
 export const uploadPicture = () => {
   imgUploadInput.addEventListener('change', handlerChangeUploadInput);
-}
+};

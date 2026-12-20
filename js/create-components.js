@@ -26,7 +26,7 @@ export const createPicture = (photoObject) => {
   pictureCommentsElement.textContent = photoObject.comments.length;
 
   return pictureElement;
-}
+};
 
 export const createCommentElement = (url, author, text) => {
   const commentElement = document.createElement('li');
@@ -47,15 +47,15 @@ export const createCommentElement = (url, author, text) => {
   commentElement.append(socialTextElement);
 
   return commentElement;
-}
+};
 
 export const createCommentsList = (startComments, endComments, commentsList, commentsFragment) => {
-  for (let i = startComments; i < endComments; i++) {
-    commentsFragment.append(createCommentElement(commentsList[i].avatar, commentsList[i].name, commentsList[i].message));
-  }
+  commentsList.slice(startComments, endComments).forEach((comment) => {
+    commentsFragment.append(createCommentElement(comment.avatar, comment.name, comment.message));
+  });
 
   return commentsFragment;
-}
+};
 
 export const createGalleryContent = (currentPhoto) => {
   bigPictureImageElement.src = currentPhoto.url;
@@ -68,6 +68,10 @@ export const createGalleryContent = (currentPhoto) => {
   let startComments = 0;
   let endComments = startComments + socialCommentShownCountElementContent;
 
+  const toggleButtonShow = () => {
+    commentsLoaderButton.classList.toggle('hidden', socialCommentShownCountElementContent === commentsList.length);
+  };
+
   likesCountElement.textContent = currentPhoto.likes;
   socialCaptionElement.textContent = currentPhoto.description;
 
@@ -75,7 +79,7 @@ export const createGalleryContent = (currentPhoto) => {
 
   socialCommentTotalCountElement.textContent = commentsList.length;
 
-  commentsLoaderButton.classList.toggle('hidden', socialCommentShownCountElementContent === commentsList.length);
+  toggleButtonShow(socialCommentShownCountElementContent);
 
   const handlercommentsLoaderButton = () => {
     socialCommentShownCountElementContent = socialCommentShownCountElementContent + DEFAULT_COUNT_COMMENTS > commentsList.length ? commentsList.length : socialCommentShownCountElementContent + DEFAULT_COUNT_COMMENTS;
@@ -83,8 +87,8 @@ export const createGalleryContent = (currentPhoto) => {
     startComments = endComments;
     endComments = socialCommentShownCountElementContent;
     socialCommentsList.append(createCommentsList(startComments, endComments, commentsList, commentsListFragment));
-    commentsLoaderButton.classList.toggle('hidden', socialCommentShownCountElementContent === commentsList.length);
-  }
+    toggleButtonShow(socialCommentShownCountElementContent);
+  };
 
   commentsLoaderButton.addEventListener('click', handlercommentsLoaderButton);
 
@@ -93,4 +97,4 @@ export const createGalleryContent = (currentPhoto) => {
   return () => {
     commentsLoaderButton.removeEventListener('click', handlercommentsLoaderButton);
   };
-}
+};
