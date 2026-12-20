@@ -9,11 +9,11 @@ export const showPreview = (target) => {
   const matches = FILE_TYPES.some((type) => fileName.endsWith(type));
 
   if (matches) {
-    const URLPreview = URL.createObjectURL(file);
-    imgUploadPreviewImage.src = URLPreview;
+    const imagePreviewUrl = URL.createObjectURL(file);
+    imgUploadPreviewImage.src = imagePreviewUrl;
 
     effectsPreviewList.forEach((preview) => {
-      preview.style.backgroundImage = `url(${URLPreview})`;
+      preview.style.backgroundImage = `url(${imagePreviewUrl})`;
     });
   }
 

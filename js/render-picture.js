@@ -4,7 +4,7 @@ import { toggleClass, shuffle, throttle } from './util.js';
 import { RANDOM_COUNT, DELAY_THROTTLE } from './const.js';
 
 const picturesContainer = document.querySelector('.pictures');
-const CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE = 'img-filters__button--active';
+const CLASS_NAME_IMAGE_FILTERS_BUTTON_ACTIVE = 'img-filters__button--active';
 const imgFiltersElement = document.querySelector('.img-filters');
 
 const render = (arrayPhotos) => {
@@ -25,8 +25,8 @@ const render = (arrayPhotos) => {
 
 const sortByCommentsCount = (arrayPhotos) => arrayPhotos.slice().sort((a, b) => b.comments.length - a.comments.length);
 
-const throttleHandlerFilters = throttle((button, filters) => {
-  if (button.classList.contains(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE) && button.id !== 'filter-random') {
+const throttledFiltersHandler = throttle((button, filters) => {
+  if (button.classList.contains(CLASS_NAME_IMAGE_FILTERS_BUTTON_ACTIVE) && button.id !== 'filter-random') {
     return;
   }
 
@@ -36,10 +36,10 @@ const throttleHandlerFilters = throttle((button, filters) => {
     return;
   }
 
-  imgFiltersElement.querySelector(`.${CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE}`).classList.remove(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
+  imgFiltersElement.querySelector(`.${CLASS_NAME_IMAGE_FILTERS_BUTTON_ACTIVE}`).classList.remove(CLASS_NAME_IMAGE_FILTERS_BUTTON_ACTIVE);
 
   render(getPictures());
-  button.classList.add(CLASS_NAME_IMG_FILTERS_BUTTON_ACTIVE);
+  button.classList.add(CLASS_NAME_IMAGE_FILTERS_BUTTON_ACTIVE);
 }, DELAY_THROTTLE);
 
 export const renderPicture = (arrayPhotos) => {
@@ -61,7 +61,7 @@ export const renderPicture = (arrayPhotos) => {
       return;
     }
 
-    throttleHandlerFilters(button, filters);
+    throttledFiltersHandler(button, filters);
   };
 
   imgFiltersElement.addEventListener('click', HandlerClickFiltres);

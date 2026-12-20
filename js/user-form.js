@@ -1,16 +1,16 @@
 import {
-  BASE_URL, route, method, MIN_HASHTAG_LENGTH, MAX_HASHTAG_LENGTH, MAX_HASHTAGS_COUNT, MAX_DESCRIPTION_LENGTH } from './const.js';
+  BASE_URL, Route, Method, MIN_HASHTAG_LENGTH, MAX_HASHTAG_LENGTH, MAX_HASHTAGS_COUNT, MAX_DESCRIPTION_LENGTH } from './const.js';
 import { setData } from './api.js';
 import { setMessageTemplate } from './util.js';
 
-const loadImgForm = document.querySelector('.setup-wizard-form');
+const loadImageForm = document.querySelector('.setup-wizard-form');
 let textErrorHashtag = '';
 const imgUploadSubmitButton = document.querySelector('.img-upload__submit');
 const errorSetDataTemplate = document.querySelector('#error').content.querySelector('.error').cloneNode(true);
 const successSetDataTemplate = document.querySelector('#success').content.querySelector('.success').cloneNode(true);
-let onCloseModal = null;
+let handleCloseModal = null;
 
-const pristine = new Pristine(loadImgForm, {
+const pristine = new Pristine(loadImageForm, {
   classTo: 'img-upload__field-wrapper',
   errorTextParent: 'img-upload__field-wrapper',
   errorTextClass: 'img-upload__field-wrapper--error',
@@ -59,7 +59,7 @@ const validateHashtags = (value) => {
 };
 
 pristine.addValidator(
-  loadImgForm.querySelector('.text__hashtags'),
+  loadImageForm.querySelector('.text__hashtags'),
   validateHashtags,
   () => textErrorHashtag
 );
@@ -71,7 +71,7 @@ const validateDescription = (value) => {
 };
 
 pristine.addValidator(
-  loadImgForm.querySelector('.text__description'),
+  loadImageForm.querySelector('.text__description'),
   validateDescription,
   'Длина комментария больше 140 символов.'
 );
@@ -81,12 +81,12 @@ const handlerForm = async (evt) => {
   const isValidForm = pristine.validate();
 
   if (isValidForm) {
-    const body = new FormData(loadImgForm);
+    const body = new FormData(loadImageForm);
     toggleDisableButton(true);
 
     try {
-      await setData(BASE_URL, route.SEND_DATA, method.POST, body);
-      onCloseModal();
+      await setData(BASE_URL, Route.SEND_DATA, Method.POST, body);
+      handleCloseModal();
       setMessageTemplate(successSetDataTemplate);
     } catch {
       setMessageTemplate(errorSetDataTemplate);
@@ -96,9 +96,9 @@ const handlerForm = async (evt) => {
   }
 };
 
-export const initValidateForm = (onClose) => {
-  onCloseModal = onClose;
-  loadImgForm.addEventListener('submit', handlerForm);
+export const initValidateForm = (handleClose) => {
+  handleCloseModal = handleClose;
+  loadImageForm.addEventListener('submit', handlerForm);
 
   return pristine;
 };

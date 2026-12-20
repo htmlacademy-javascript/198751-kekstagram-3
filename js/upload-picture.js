@@ -11,9 +11,9 @@ const textHashtagsInput = document.querySelector('.text__hashtags');
 const textDescriptionInput = document.querySelector('.text__description');
 let removeListenerRangeSlider;
 
-const pristine = initValidateForm(onClose);
+const pristine = initValidateForm(handleClose);
 
-export function onClose() {
+export function handleClose() {
   toggleClassForModal(uploadOverlayElement);
   removeListenerRangeSlider();
   imgUploadCancelButton.removeEventListener('click', handlerImgUploadCancelButton);
@@ -32,12 +32,12 @@ function handlerStopPagination(evt) {
 }
 
 function handlerImgUploadCancelButton() {
-  onClose();
+  handleClose();
 }
 
 function handlerKeyPress(evt) {
   if (evt.key === 'Escape' && !isMessageTemplateOpen()) {
-    onClose();
+    handleClose();
   }
 }
 

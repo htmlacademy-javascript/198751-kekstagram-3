@@ -85,12 +85,12 @@ export const SCALE_OPTIONS = [0.25, 0.5, 0.75, 1];
 
 export const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram';
 
-export const route = {
+export const Route = {
   GET_DATA: '/data',
   SEND_DATA: '/',
 };
 
-export const method = {
+export const Method = {
   GET: 'GET',
   POST: 'POST',
 };
