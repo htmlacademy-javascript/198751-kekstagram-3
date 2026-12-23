@@ -5,10 +5,6 @@ export const toggleClassForModal = (modalElement) => {
   modalElement.classList.toggle('hidden');
 };
 
-export const toggleShow = (element, isHidden) => {
-  element.classList.toggle('hidden', isHidden);
-};
-
 export const isMessageTemplateOpen = () => Boolean(document.querySelector('.success') || document.querySelector('.error'));
 
 export const setMessageTemplate = (template) => {
