@@ -81,7 +81,7 @@ export const createGalleryContent = (currentPhoto) => {
 
   toggleButtonShow(socialCommentShownCountElementContent);
 
-  const handlercommentsLoaderButton = () => {
+  const handlerCommentsLoaderButton = () => {
     socialCommentShownCountElementContent = socialCommentShownCountElementContent + DEFAULT_COUNT_COMMENTS > commentsList.length ? commentsList.length : socialCommentShownCountElementContent + DEFAULT_COUNT_COMMENTS;
     socialCommentShownCountElement.textContent = socialCommentShownCountElementContent;
     startComments = endComments;
@@ -90,11 +90,11 @@ export const createGalleryContent = (currentPhoto) => {
     toggleButtonShow(socialCommentShownCountElementContent);
   };
 
-  commentsLoaderButton.addEventListener('click', handlercommentsLoaderButton);
+  commentsLoaderButton.addEventListener('click', handlerCommentsLoaderButton);
 
   socialCommentsList.append(createCommentsList(startComments, endComments, commentsList, commentsListFragment));
 
   return () => {
-    commentsLoaderButton.removeEventListener('click', handlercommentsLoaderButton);
+    commentsLoaderButton.removeEventListener('click', handlerCommentsLoaderButton);
   };
 };

@@ -15,16 +15,16 @@ const showModal = (evt, target, arrayPhotos) => {
   const removeCommentsLoaderListener = createGalleryContent(currentPhoto);
 
   const handlerClickClose = () => {
-    handlerClose();
+    onClose();
   };
 
   const handlerKeyPress = (evtKeyPress) => {
     if (evtKeyPress.key === 'Escape') {
-      handlerClose();
+      onClose();
     }
   };
 
-  function handlerClose () {
+  function onClose () {
     toggleClassForModal(pictureModalElement);
     closeButton.removeEventListener('click', handlerClickClose);
     document.removeEventListener('keydown', handlerKeyPress);
